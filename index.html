@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>롤체 족보 · LoLCHESS 스타일 메타 가이드 (15종)</title>
+  <title>롤체 족보 · 시즌 19 프리즘 투어 (19.1c) 메타 가이드 26종</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Pretendard CDN -->
+  <!-- Pretendard 폰트 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
   <script>
@@ -15,10 +15,10 @@
       theme: {
         extend: {
           colors: {
-            lcbg: '#11151e',
-            lccard: '#1a202e',
-            lcpanel: '#232b3e',
-            lcborder: '#2a344a',
+            lcbg: '#0b0e14',
+            lccard: '#141923',
+            lcpanel: '#1c2333',
+            lcborder: '#273147',
             lcgold: '#f5b731',
             lcblue: '#3b82f6',
             lcmuted: '#94a3b8',
@@ -34,7 +34,7 @@
 
   <style>
     body {
-      background-color: #11151e;
+      background-color: #0b0e14;
       color: #f1f5f9;
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       overflow-x: hidden;
@@ -42,11 +42,21 @@
 
     /* 커스텀 스크롤바 */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #11151e; }
-    ::-webkit-scrollbar-thumb { background: #2a344a; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #0b0e14; }
+    ::-webkit-scrollbar-thumb { background: #273147; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #f5b731; }
 
-    /* 아이템 이미지 공통 스타일 */
+    /* 초상화 & 아이템 이미지 공통 */
+    .champ-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .champ-img.tft-wide {
+      object-position: 65% 20%;
+    }
     .tft-item-img {
       display: block;
       width: 100%;
@@ -61,12 +71,8 @@
       grid-template-rows: 0fr;
       transition: grid-template-rows 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .accordion-content.open {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
-      overflow: hidden;
-    }
+    .accordion-content.open { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
 
     /* 육각 시너지 배지 */
     .hex-badge-icon {
@@ -122,7 +128,7 @@
       width: 100%;
       height: 100%;
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-      background-color: #232b3e;
+      background-color: #1c2333;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -132,7 +138,7 @@
       width: calc(100% - 4px);
       height: calc(100% - 4px);
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-      background-color: #141925;
+      background-color: #0e131d;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -146,24 +152,31 @@
       z-index: 10;
     }
 
-    /* 코스트별 테두리 및 육각 색상 */
+    /* 코스트별 테두리 및 육각 색상 (1~5코 + 7코 프리즘) */
     .cost-border-1 { border-color: #808080; }
     .cost-border-2 { border-color: #11b288; }
     .cost-border-3 { border-color: #207ac7; }
     .cost-border-4 { border-color: #c440da; }
     .cost-border-5 { border-color: #ffb93b; }
+    .cost-border-7 {
+      border-color: transparent;
+      background-image: linear-gradient(#141923, #141923), linear-gradient(135deg, #5eead4, #818cf8, #f472b6, #fde047);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+    }
 
     .cost-hex-1 { background: #808080 !important; }
     .cost-hex-2 { background: #11b288 !important; }
     .cost-hex-3 { background: #207ac7 !important; }
     .cost-hex-4 { background: #c440da !important; }
     .cost-hex-5 { background: #ffb93b !important; }
+    .cost-hex-7 { background: linear-gradient(135deg, #5eead4, #818cf8, #f472b6, #fde047) !important; }
 
-    /* 티어 배지 */
+    /* 티어 배지 (S / A / B / C) */
     .tier-S {
       background: linear-gradient(135deg, #f5b731 0%, #ef4444 100%);
       color: #ffffff;
-      box-shadow: 0 2px 10px rgba(245, 183, 49, 0.3);
+      box-shadow: 0 2px 10px rgba(245, 183, 49, 0.35);
     }
     .tier-A {
       background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
@@ -172,6 +185,10 @@
     .tier-B {
       background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
       color: #ffffff;
+    }
+    .tier-C {
+      background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+      color: #e2e8f0;
     }
 
     /* 프리즘 증강체 */
@@ -185,33 +202,28 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- 상단 헤더 -->
-  <header class="sticky top-0 z-30 bg-[#11151e]/95 backdrop-blur-md border-b border-lcborder">
+  <header class="sticky top-0 z-30 bg-[#0b0e14]/95 backdrop-blur-md border-b border-lcborder">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- 브랜드 & 시즌 정보 -->
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#f5b731] to-[#d97706] flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
-          <svg class="w-5 h-5 text-[#11151e]" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="w-5 h-5 text-[#0b0e14]" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2ZM12 5.2L6.1 8.6V15.4L12 18.8L17.9 15.4V8.6L12 5.2ZM12 8.5L15 10.2V13.8L12 15.5L9 13.8V10.2L12 8.5Z"/>
           </svg>
         </div>
         <div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
-              롤체 족보 <span class="text-lcgold">· 메타 가이드</span>
+              롤체 족보 <span class="text-lcgold">· LoLCHESS</span>
             </h1>
-            <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-lcgold/15 text-lcgold border border-lcgold/30">
-              14.24b
-            </span>
-            <span id="headerDeckCount" class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">
-              총 15개 덱
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-lcgold/15 text-lcgold border border-lcgold/35">
+              SET 19 · 19.1c 프리즘 투어
             </span>
             <span id="assetStatusPill" class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-lcpanel text-slate-300 border border-lcborder">
-              에셋 로딩 중...
+              DDragon 로딩 중...
             </span>
           </div>
-          <p class="text-[11px] text-lcmuted hidden sm:block">LoLCHESS 스타일 고밀도 메타 덱 15종 · 재료 역검색 · 초반/중반/최종 7×4 배치도</p>
-        </div>
-          <p class="text-[11px] text-lcmuted hidden sm:block">LoLCHESS 스타일 고밀도 메타 덱 · 재료 역검색 · 초반/중반/최종 7×4 배치도</p>
+          <p class="text-[11px] text-lcmuted hidden sm:block">시즌 19 프리즘 투어 26종 메타 덱 · 재료 역검색 · 초반/중반/최종 7×4 육각 배치도</p>
         </div>
       </div>
 
@@ -220,7 +232,7 @@
         <button id="syncCdragonBtn"
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-lccard hover:bg-lcpanel border border-lcborder text-xs font-semibold text-slate-200 transition active:scale-95">
           <span id="cdragonDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-          <span id="cdragonLabel">CDragon 동기화</span>
+          <span id="cdragonLabel">CDragon 보강</span>
         </button>
         <button id="openItemCheatBtn"
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-lccard hover:bg-lcpanel border border-lcborder text-xs font-semibold text-lcgold transition active:scale-95">
@@ -234,7 +246,7 @@
           <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
           </svg>
-          <span>JSON 데이터 편집</span>
+          <span>JSON 편집기</span>
         </button>
       </div>
     </div>
@@ -243,17 +255,17 @@
   <!-- 메인 컨테이너 -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 space-y-4">
 
-    <!-- 역검색 필터 바 (내 재료 아이템 / 기물 기반 덱 찾기) -->
-    <section class="bg-lccard border border-lcborder rounded-2xl p-4 space-y-3.5 shadow-xl shadow-black/25">
-      <!-- 9종 기본 재료 아이템 토글 바 -->
+    <!-- 역검색 & 필터 바 -->
+    <section class="bg-lccard border border-lcborder rounded-2xl p-4 space-y-3.5 shadow-xl shadow-black/30">
+      <!-- 9종 기본 재료 아이템 역검색 바 -->
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-lcgold flex items-center gap-1.5">
               <span class="w-1.5 h-4 rounded-full bg-lcgold"></span>
-              내 재료 아이템 기반 덱 찾기
+              내 재료 아이템 기반 덱 역검색
             </span>
-            <span class="text-[11px] text-lcmuted hidden sm:inline">보유 중인 재료를 클릭하면 재료 적합도(N/M) 순으로 추천해 드립니다.</span>
+            <span class="text-[11px] text-lcmuted hidden sm:inline">보유 재료를 클릭하면 재료 적합도(N/M) 순으로 26개 덱을 자동 정렬합니다.</span>
           </div>
           <button id="clearCompFilterBtn" class="hidden text-[11px] font-bold text-rose-400 hover:underline">
             선택 재료 초기화
@@ -262,40 +274,42 @@
         <div id="componentFilterRow" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- 검색창 + 정렬 + 티어/운영 필터 -->
-      <div class="pt-3 border-t border-lcborder/80 flex flex-col lg:flex-row gap-3">
+      <!-- 검색창 + 티어/운영 필터 + 정렬 -->
+      <div class="pt-3 border-t border-lcborder/80 flex flex-col xl:flex-row gap-3">
         <!-- 검색 인풋 -->
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-lcmuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
           </svg>
           <input id="searchInput" type="text"
-            placeholder="덱 이름, 기물(예: 케이틀린, 징크스, 하이머딩거), 시너지(예: 집행자, 반군), 아이템 검색..."
-            class="w-full pl-9 pr-8 py-2 rounded-xl bg-[#11151e] border border-lcborder text-xs sm:text-sm text-white placeholder-lcsub focus:outline-none focus:border-lcgold transition" />
+            placeholder="덱 이름, 기물(예: 잭스, 오로라, 코부코, 멜), 시너지(예: 경호대, K/DA, R&B), 아이템 검색..."
+            class="w-full pl-9 pr-8 py-2 rounded-xl bg-[#0b0e14] border border-lcborder text-xs sm:text-sm text-white placeholder-lcsub focus:outline-none focus:border-lcgold transition" />
           <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-lcmuted hover:text-white text-xs p-1">✕</button>
         </div>
 
         <!-- 필터 그룹 -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <!-- 티어 -->
-          <div id="tierFilters" class="flex items-center gap-1 bg-[#11151e] p-1 rounded-xl border border-lcborder">
-            <button data-tier="ALL" class="filter-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-lcgold text-[#11151e]">전체</button>
-            <button data-tier="S" class="filter-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">S</button>
-            <button data-tier="A" class="filter-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">A</button>
-            <button data-tier="B" class="filter-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">B</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 티어 필터 (개수 표시 포함) -->
+          <div id="tierFilters" class="flex items-center gap-1 bg-[#0b0e14] p-1 rounded-xl border border-lcborder">
+            <button data-tier="ALL" class="filter-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-lcgold text-[#0b0e14]">전체 <span class="opacity-80" data-count="ALL">26</span></button>
+            <button data-tier="S" class="filter-tier-btn px-2 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">S <span class="text-[10px] opacity-75" data-count="S">6</span></button>
+            <button data-tier="A" class="filter-tier-btn px-2 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">A <span class="text-[10px] opacity-75" data-count="A">8</span></button>
+            <button data-tier="B" class="filter-tier-btn px-2 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">B <span class="text-[10px] opacity-75" data-count="B">8</span></button>
+            <button data-tier="C" class="filter-tier-btn px-2 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">C <span class="text-[10px] opacity-75" data-count="C">4</span></button>
           </div>
 
-          <!-- 운영 -->
-          <div id="styleFilters" class="flex items-center gap-1 bg-[#11151e] p-1 rounded-xl border border-lcborder">
+          <!-- 운영 방식 필터 -->
+          <div id="styleFilters" class="flex items-center gap-1 bg-[#0b0e14] p-1 rounded-xl border border-lcborder">
             <button data-style="ALL" class="filter-style-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-lcpanel text-white">전체</button>
-            <button data-style="리롤" class="filter-style-btn px-2.5 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">리롤</button>
-            <button data-style="패스트 8" class="filter-style-btn px-2.5 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">패스트 8</button>
-            <button data-style="패스트 9" class="filter-style-btn px-2.5 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">패스트 9</button>
+            <button data-style="슬로우 롤" class="filter-style-btn px-2 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">슬로우 롤</button>
+            <button data-style="리롤" class="filter-style-btn px-2 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">리롤</button>
+            <button data-style="패스트 8" class="filter-style-btn px-2 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">패스트 8</button>
+            <button data-style="패스트 9" class="filter-style-btn px-2 py-1 rounded-lg text-xs font-bold text-lcmuted hover:text-white">패스트 9</button>
           </div>
 
           <!-- 정렬 -->
           <select id="sortSelect"
-            class="bg-[#11151e] border border-lcborder rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-lcgold cursor-pointer">
+            class="bg-[#0b0e14] border border-lcborder rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-lcgold cursor-pointer">
             <option value="tier">티어순</option>
             <option value="avgPlace">평균 등수순</option>
             <option value="top4Rate">순방률순</option>
@@ -309,10 +323,10 @@
     <!-- 결과 요약 바 -->
     <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-lcmuted">
       <div class="flex items-center gap-2">
-        <span id="resultCount" class="font-semibold text-slate-200">총 0개 덱</span>
+        <span id="resultCount" class="font-semibold text-slate-200">총 26개 추천 메타 덱</span>
       </div>
       <div class="flex items-center gap-3">
-        <span class="hidden md:inline text-[11px]">카드를 클릭하면 초반/중반/최종 7×4 배치도와 해금 조건이 펼쳐집니다.</span>
+        <span class="hidden md:inline text-[11px]">카드를 클릭하면 초반/중반/최종 7×4 육각 배치도와 해금 조건이 펼쳐집니다.</span>
         <button id="toggleAllBtn" class="text-lcgold hover:underline font-bold">모두 펼치기</button>
       </div>
     </div>
@@ -325,7 +339,7 @@
       <div class="text-3xl">🔍</div>
       <h3 class="text-sm font-bold text-white">조건에 맞는 메타 덱이 없습니다</h3>
       <p class="text-xs text-lcmuted">선택한 재료 아이템이나 검색 필터를 초기화해 보세요.</p>
-      <button id="resetAllFiltersBtn" class="px-4 py-2 rounded-xl bg-lcgold text-[#11151e] text-xs font-extrabold hover:brightness-110 transition">
+      <button id="resetAllFiltersBtn" class="px-4 py-2 rounded-xl bg-lcgold text-[#0b0e14] text-xs font-extrabold hover:brightness-110 transition">
         모든 필터 초기화
       </button>
     </div>
@@ -335,13 +349,13 @@
   <!-- 푸터 -->
   <footer class="border-t border-lcborder mt-8 py-5 text-center text-[11px] text-lcsub">
     <div class="max-w-7xl mx-auto px-4 space-y-1">
-      <p>롤체 족보 · 시즌 19 프리즘 투어 (19.1c) · LoLCHESS 스타일 고밀도 메타 가이드</p>
-      <p>챔피언 초상화 및 아이템 아이콘은 Riot Data Dragon(`tft-item.json`)과 CommunityDragon CDN을 실시간 참조합니다.</p>
+      <p>롤체 족보 · 시즌 19: 프리즘 투어 (패치 19.1c) · LoLCHESS 스타일 메타 가이드 26종</p>
+      <p>챔피언 초상화 및 아이템 아이콘은 Riot Data Dragon 5종 JSON과 CommunityDragon CDN을 실시간 자동 매핑합니다.</p>
     </div>
   </footer>
 
   <!-- 플로팅 툴팁 -->
-  <div id="floatingTooltip" class="fixed z-50 pointer-events-none hidden bg-[#0d111a]/95 backdrop-blur-md border border-lcborder rounded-xl p-3 shadow-2xl max-w-[270px] text-xs"></div>
+  <div id="floatingTooltip" class="fixed z-50 pointer-events-none hidden bg-[#090c12]/95 backdrop-blur-md border border-lcborder rounded-xl p-3 shadow-2xl max-w-[280px] text-xs"></div>
 
   <!-- 아이템 조합표 모달 -->
   <div id="itemCheatModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
@@ -349,15 +363,15 @@
       <div class="px-5 py-4 border-b border-lcborder flex items-center justify-between">
         <div>
           <h2 class="text-base font-extrabold text-white flex items-center gap-2">
-            <span class="text-lcgold">✦</span> TFT 완성 아이템 조합표
+            <span class="text-lcgold">✦</span> TFT 완성 아이템 조합표 (36종)
           </h2>
-          <p class="text-xs text-lcmuted mt-0.5">재료 아이템을 선택하거나 완성템 이름을 검색해 조합식을 빠르게 확인하세요.</p>
+          <p class="text-xs text-lcmuted mt-0.5">기본 재료 아이콘을 클릭하거나 완성템 이름을 검색해 조합식을 빠르게 확인하세요.</p>
         </div>
         <button id="closeItemCheatBtn" class="p-2 rounded-lg text-lcmuted hover:text-white hover:bg-lcpanel">✕</button>
       </div>
-      <div class="p-4 border-b border-lcborder/70 bg-[#151a26] flex flex-col sm:flex-row gap-2.5">
-        <input id="itemCheatSearch" type="text" placeholder="완성템 또는 재료 이름 검색 (예: 구인수, 곡궁)..."
-          class="flex-1 px-3 py-2 rounded-xl bg-[#11151e] border border-lcborder text-xs text-white focus:outline-none focus:border-lcgold" />
+      <div class="p-4 border-b border-lcborder/70 bg-[#10141d] flex flex-col sm:flex-row gap-2.5">
+        <input id="itemCheatSearch" type="text" placeholder="완성템 또는 재료 이름 검색 (예: 구인수, 쇼진, 곡궁)..."
+          class="flex-1 px-3 py-2 rounded-xl bg-[#0b0e14] border border-lcborder text-xs text-white focus:outline-none focus:border-lcgold" />
         <div id="itemCheatCompFilters" class="flex flex-wrap gap-1"></div>
       </div>
       <div id="itemCheatGrid" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -370,7 +384,7 @@
       <div class="px-5 py-4 border-b border-lcborder flex items-center justify-between">
         <div>
           <h2 class="text-base font-extrabold text-white flex items-center gap-2">
-            <span>comps.json 실시간 편집기</span>
+            <span>comps.json 실시간 편집기 (26종)</span>
             <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-lcgold/20 text-lcgold">localStorage 저장</span>
           </h2>
           <p class="text-xs text-lcmuted mt-0.5">덱 구성, 초반/중반/최종 배치도, 팀 코드 등을 수정하고 즉시 반영할 수 있습니다.</p>
@@ -380,16 +394,16 @@
       <div class="p-4 flex-1 overflow-hidden flex flex-col gap-2">
         <div id="jsonErrorBox" class="hidden px-3 py-2 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs"></div>
         <textarea id="jsonEditor" spellcheck="false"
-          class="w-full flex-1 min-h-[340px] bg-[#0d111a] border border-lcborder rounded-xl p-3.5 font-mono text-xs text-emerald-300 leading-relaxed focus:outline-none focus:border-lcgold resize-none"></textarea>
+          class="w-full flex-1 min-h-[340px] bg-[#090c12] border border-lcborder rounded-xl p-3.5 font-mono text-xs text-emerald-300 leading-relaxed focus:outline-none focus:border-lcgold resize-none"></textarea>
       </div>
-      <div class="px-5 py-3.5 border-t border-lcborder bg-[#151a26] flex flex-wrap items-center justify-between gap-2">
+      <div class="px-5 py-3.5 border-t border-lcborder bg-[#10141d] flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <button id="copyJsonBtn" class="px-3 py-2 rounded-xl bg-lccard hover:bg-lcpanel border border-lcborder text-xs font-semibold text-slate-200 transition">JSON 복사</button>
-          <button id="resetJsonBtn" class="px-3 py-2 rounded-xl bg-lccard hover:bg-lcpanel border border-lcborder text-xs font-semibold text-amber-400 transition">기본 데이터 복원</button>
+          <button id="resetJsonBtn" class="px-3 py-2 rounded-xl bg-lccard hover:bg-lcpanel border border-lcborder text-xs font-semibold text-amber-400 transition">26종 기본 데이터 복원</button>
         </div>
         <div class="flex items-center gap-2">
           <button id="cancelJsonBtn" class="px-4 py-2 rounded-xl bg-lccard hover:bg-lcpanel text-xs font-semibold text-lcmuted transition">닫기</button>
-          <button id="applyJsonBtn" class="px-4 py-2 rounded-xl bg-lcgold text-[#11151e] text-xs font-extrabold hover:brightness-110 transition">변경사항 적용</button>
+          <button id="applyJsonBtn" class="px-4 py-2 rounded-xl bg-lcgold text-[#0b0e14] text-xs font-extrabold hover:brightness-110 transition">변경사항 적용</button>
         </div>
       </div>
     </div>
@@ -401,1028 +415,1184 @@
   <script>
     /**
      * =========================================================================
-     * 1. 기본 재료 9종 & 완성 아이템 마스터 사전
-     *    - apiName: tft-item.json의 정확한 ID
-     *    - aliases: 한국어 표기 변형/약칭
-     *    - lolId: img/tft-item 404 시 2차 폴백용 클래식 LoL 아이템 ID
+     * 1. 기본 재료 9종 & 완성 아이템 36종 마스터 사전 (Riot 레거시 ID 완벽 대응)
      * =========================================================================
      */
     const BASE_COMPONENTS = {
-      bf:      { id: 'bf',      apiName: 'TFT_Item_BFSword',            lolId: '1038', name: 'B.F. 대검',         short: '대검',   color: '#ef4444', aliases: ['bf대검', '대검'] },
-      bow:     { id: 'bow',     apiName: 'TFT_Item_RecurveBow',         lolId: '1043', name: '곡궁',             short: '곡궁',   color: '#f59e0b', aliases: ['곡궁'] },
-      rod:     { id: 'rod',     apiName: 'TFT_Item_NeedlesslyLargeRod', lolId: '1058', name: '쓸데없이 큰 지팡이', short: '지팡이', color: '#a855f7', aliases: ['쓸데없이큰지팡이', '지팡이'] },
-      tear:    { id: 'tear',    apiName: 'TFT_Item_TearOfTheGoddess',   lolId: '3070', name: '여신의 눈물',       short: '여눈',   color: '#38bdf8', aliases: ['여신의눈물', '여눈'] },
-      vest:    { id: 'vest',    apiName: 'TFT_Item_ChainVest',          lolId: '1031', name: '쇠사슬 조끼',       short: '조끼',   color: '#94a3b8', aliases: ['쇠사슬조끼', '조끼'] },
-      cloak:   { id: 'cloak',   apiName: 'TFT_Item_NegatronCloak',      lolId: '1057', name: '음전자 망토',       short: '망토',   color: '#22d3ee', aliases: ['음전자망토', '망토'] },
-      belt:    { id: 'belt',    apiName: 'TFT_Item_GiantsBelt',         lolId: '1011', name: '거인의 허리띠',     short: '벨트',   color: '#22c55e', aliases: ['거인의허리띠', '벨트'] },
-      glove:   { id: 'glove',   apiName: 'TFT_Item_SparringGloves',     lolId: '1051', name: '연습용 장갑',       short: '장갑',   color: '#eab308', aliases: ['연습용장갑', '장갑'] },
-      spatula: { id: 'spatula', apiName: 'TFT_Item_Spatula',            lolId: '3513', name: '뒤집개',           short: '뒤집개', color: '#f5b731', aliases: ['뒤집개'] }
+      bf:      { id: 'bf',      apiIds: ['TFT_Item_BFSword'],            lolId: '1038', name: 'B.F. 대검',         short: '대검',   color: '#ef4444', aliases: ['bf대검', '대검'] },
+      bow:     { id: 'bow',     apiIds: ['TFT_Item_RecurveBow'],         lolId: '1043', name: '곡궁',             short: '곡궁',   color: '#f59e0b', aliases: ['곡궁'] },
+      rod:     { id: 'rod',     apiIds: ['TFT_Item_NeedlesslyLargeRod'], lolId: '1058', name: '쓸데없이 큰 지팡이', short: '지팡이', color: '#a855f7', aliases: ['쓸데없이큰지팡이', '지팡이'] },
+      tear:    { id: 'tear',    apiIds: ['TFT_Item_TearOfTheGoddess'],   lolId: '3070', name: '여신의 눈물',       short: '여눈',   color: '#38bdf8', aliases: ['여신의눈물', '여눈'] },
+      vest:    { id: 'vest',    apiIds: ['TFT_Item_ChainVest'],          lolId: '1031', name: '쇠사슬 조끼',       short: '조끼',   color: '#94a3b8', aliases: ['쇠사슬조끼', '조끼'] },
+      cloak:   { id: 'cloak',   apiIds: ['TFT_Item_NegatronCloak'],      lolId: '1057', name: '음전자 망토',       short: '망토',   color: '#22d3ee', aliases: ['음전자망토', '망토'] },
+      belt:    { id: 'belt',    apiIds: ['TFT_Item_GiantsBelt'],         lolId: '1011', name: '거인의 허리띠',     short: '벨트',   color: '#22c55e', aliases: ['거인의허리띠', '벨트'] },
+      glove:   { id: 'glove',   apiIds: ['TFT_Item_SparringGloves'],     lolId: '1051', name: '연습용 장갑',       short: '장갑',   color: '#eab308', aliases: ['연습용장갑', '장갑'] },
+      spatula: { id: 'spatula', apiIds: ['TFT_Item_Spatula'],            lolId: '3513', name: '뒤집개',           short: '뒤집개', color: '#f5b731', aliases: ['뒤집개'] }
     };
 
     const COMPLETED_ITEMS = {
-      guinsoo:    { id: 'guinsoo',    apiName: 'TFT_Item_GuinsoosRageblade',  lolId: '3124', name: '구인수의 격노검',   short: '구인수', recipe: ['bow', 'rod'],    color: '#f59e0b', desc: '공격 시 공격 속도 중첩 증가', aliases: ['구인수의격노검', '구인수'] },
-      ie:         { id: 'ie',         apiName: 'TFT_Item_InfinityEdge',       lolId: '3031', name: '무한의 대검',       short: '무대',   recipe: ['bf', 'glove'],   color: '#ef4444', desc: '스킬 치명타 적용 및 공격력 증가', aliases: ['무한의대검', '무대'] },
-      lw:         { id: 'lw',         apiName: 'TFT_Item_LastWhisper',        lolId: '3035', name: '최후의 속삭임',     short: '라위',   recipe: ['bow', 'glove'],  color: '#38bdf8', desc: '물리 피해 시 방어력 파쇄', aliases: ['최후의속삭임', '라위'] },
-      bt:         { id: 'bt',         apiName: 'TFT_Item_Bloodthirster',      lolId: '3072', name: '피바라기',         short: '피바',   recipe: ['bf', 'cloak'],   color: '#dc2626', desc: '모든 피해 흡혈 + 체력 40% 보호막', aliases: ['피바라기', '피바'] },
-      titans:     { id: 'titans',     apiName: 'TFT_Item_TitansResolve',      lolId: '3748', name: '거인의 결의',       short: '거결',   recipe: ['vest', 'bow'],   color: '#d97706', desc: '공격/피격 시 공격력·주문력·방마저 중첩', aliases: ['거인의결의', '거결'] },
-      sterak:     { id: 'sterak',     apiName: 'TFT_Item_SteraksGage',        lolId: '3053', name: '스테락의 도전',     short: '스테락', recipe: ['bf', 'belt'],    color: '#e11d48', desc: '체력 60% 이하 시 최대 체력·공격력 증가', aliases: ['스테락의도전', '스테락'] },
-      shojin:     { id: 'shojin',     apiName: 'TFT_Item_SpearOfShojin',      lolId: '3161', name: '쇼진의 창',         short: '쇼진',   recipe: ['bf', 'tear'],    color: '#0ea5e9', desc: '기본 공격 시 추가 마나 회복', aliases: ['쇼진의창', '쇼진'] },
-      blue:       { id: 'blue',       apiName: 'TFT_Item_BlueBuff',           lolId: '3070', name: '푸른 파수꾼',       short: '블루',   recipe: ['tear', 'tear'],  color: '#3b82f6', desc: '최대 마나 감소 및 처치 관여 시 피해량 증가', aliases: ['푸른파수꾼', '블루'] },
-      jg:         { id: 'jg',         apiName: 'TFT_Item_JeweledGauntlet',    lolId: '4645', name: '보석 건틀릿',       short: '보건',   recipe: ['rod', 'glove'],  color: '#c084fc', desc: '스킬 치명타 적용 및 주문력 증가', aliases: ['보석건틀릿', '보건'] },
-      nashor:     { id: 'nashor',     apiName: 'TFT_Item_NashorsTooth',       lolId: '3115', name: '내셔의 이빨',       short: '내셔',   recipe: ['bow', 'belt'],   color: '#a855f7', desc: '스킬 사용 후 공격 속도 대폭 증가', aliases: ['내셔의이빨', '내셔'] },
-      rabadon:    { id: 'rabadon',    apiName: 'TFT_Item_RabadonsDeathcap',   lolId: '3089', name: '라바돈의 죽음모자', short: '데캡',   recipe: ['rod', 'rod'],    color: '#ec4899', desc: '주문력 및 피해 증폭 대폭 상승', aliases: ['라바돈의죽음모자', '데캡'] },
-      morello:    { id: 'morello',    apiName: 'TFT_Item_Morellonomicon',     lolId: '3165', name: '모렐로노미콘',     short: '모렐로', recipe: ['rod', 'belt'],   color: '#f43f5e', desc: '공격/스킬 시 화상 및 치유 감소 부여', aliases: ['모렐로노미콘', '모렐로'] },
-      gunblade:   { id: 'gunblade',   apiName: 'TFT_Item_HextechGunblade',    lolId: '3146', name: '마법공학 총검',     short: '총검',   recipe: ['bf', 'rod'],     color: '#14b8a6', desc: '피해 흡혈 및 아군 최저 체력 회복', aliases: ['마법공학총검', '총검'] },
-      redbuff:    { id: 'redbuff',    apiName: 'TFT_Item_RapidFireCannon',    lolId: '3094', name: '붉은 덩굴정령',     short: '레드',   recipe: ['bow', 'bow'],    color: '#fb7185', desc: '공격 속도 대폭 증가 + 화상/치감', aliases: ['붉은덩굴정령', '레드', '고속연사포'] },
-      gs:         { id: 'gs',         apiName: 'TFT_Item_MadredsBloodrazor',  lolId: '3036', name: '거인 학살자',       short: '거학',   recipe: ['bf', 'bow'],     color: '#fb923c', desc: '체력이 높은 적에게 추가 피해', aliases: ['거인학살자', '거학'] },
-      warmog:     { id: 'warmog',     apiName: 'TFT_Item_WarmogsArmor',       lolId: '3083', name: '워모그의 갑옷',     short: '워모그', recipe: ['belt', 'belt'],  color: '#22c55e', desc: '최대 체력 대폭 증가', aliases: ['워모그의갑옷', '워모그'] },
-      gargoyle:   { id: 'gargoyle',   apiName: 'TFT_Item_GargoyleStoneplate', lolId: '3193', name: '가고일 돌갑옷',     short: '가고일', recipe: ['vest', 'cloak'], color: '#94a3b8', desc: '자신을 공격하는 적 수당 방마저 증가', aliases: ['가고일돌갑옷', '가고일'] },
-      sunfire:    { id: 'sunfire',    apiName: 'TFT_Item_RedBuff',            lolId: '3068', name: '태양불꽃 망토',     short: '태불망', recipe: ['vest', 'belt'],  color: '#f97316', desc: '주변 적에게 화상 및 치유 감소', aliases: ['태양불꽃망토', '태불망'] },
-      dclaw:      { id: 'dclaw',      apiName: 'TFT_Item_DragonsClaw',        lolId: '4401', name: '용의 발톱',         short: '용발',   recipe: ['cloak', 'cloak'],color: '#06b6d4', desc: '마법 저항력 대폭 증가 + 주기적 체력 회복', aliases: ['용의발톱', '용발'] },
-      bramble:    { id: 'bramble',    apiName: 'TFT_Item_BrambleVest',        lolId: '3075', name: '덤불 조끼',         short: '덤불',   recipe: ['vest', 'vest'],  color: '#eab308', desc: '방어력 대폭 증가 + 치명타 피해 감소', aliases: ['덤불조끼', '덤불'] },
-      spark:      { id: 'spark',      apiName: 'TFT_Item_IonicSpark',         lolId: '3102', name: '이온 충격기',       short: '이온',   recipe: ['rod', 'cloak'],  color: '#60a5fa', desc: '주변 적 마법 저항력 파쇄 및 스킬 피해', aliases: ['이온충격기', '이온'] },
-      evenshroud: { id: 'evenshroud', apiName: 'TFT_Item_SpectralGauntlet',   lolId: '3001', name: '저녁갑주',         short: '저녁',   recipe: ['cloak', 'belt'], color: '#8b5cf6', desc: '주변 적 방어력 파쇄', aliases: ['저녁갑주', '저녁'] },
-      vow:        { id: 'vow',        apiName: 'TFT_Item_FrozenHeart',        lolId: '3110', name: '수호자의 맹세',     short: '수맹',   recipe: ['vest', 'tear'],  color: '#2563eb', desc: '시작 마나 + 체력 40% 시 보호막/방마저', aliases: ['수호자의맹세', '수맹'] },
-      redemption: { id: 'redemption', apiName: 'TFT_Item_Redemption',         lolId: '3107', name: '구원',             short: '구원',   recipe: ['tear', 'belt'],  color: '#34d399', desc: '주기적 아군 광역 체력 회복 및 피해 감소', aliases: ['구원', '정령의형상'] },
-      hoj:        { id: 'hoj',        apiName: 'TFT_Item_UnstableConcoction', lolId: '3123', name: '정의의 손길',       short: '정손',   recipe: ['tear', 'glove'], color: '#fbbf24', desc: '공격력/주문력 및 피해 흡혈 증가', aliases: ['정의의손길', '정손'] },
-      eon:        { id: 'eon',        apiName: 'TFT_Item_GuardianAngel',      lolId: '3814', name: '밤의 끝자락',       short: '밤끝',   recipe: ['bf', 'vest'],    color: '#64748b', desc: '체력 60% 시 은신 및 해로운 효과 해제', aliases: ['밤의끝자락', '밤끝'] },
-      crownguard: { id: 'crownguard', apiName: 'TFT_Item_Crownguard',         lolId: '4644', name: '크라운가드',       short: '크가',   recipe: ['vest', 'rod'],   color: '#c084fc', desc: '전투 시작 보호막, 파괴 시 주문력 증가', aliases: ['크라운가드', '크가'] },
-      adaptive:   { id: 'adaptive',   apiName: 'TFT_Item_AdaptiveHelm',       lolId: '3190', name: '적응형 투구',       short: '적투',   recipe: ['tear', 'cloak'], color: '#2dd4bf', desc: '전열 방마저 / 후열 주문력+마나 회복', aliases: ['적응형투구', '적투'] },
-      deathblade: { id: 'deathblade', apiName: 'TFT_Item_Deathblade',         lolId: '3074', name: '죽음의 검',         short: '죽검',   recipe: ['bf', 'bf'],      color: '#ef4444', desc: '공격력 및 피해 증폭 대폭 상승', aliases: ['죽음의검', '죽검'] },
-      archangel:  { id: 'archangel',  apiName: 'TFT_Item_ArchangelsStaff',    lolId: '3003', name: '대천사의 지팡이',   short: '대천사', recipe: ['rod', 'tear'],   color: '#38bdf8', desc: '전투 중 5초마다 주문력 지속 증가', aliases: ['대천사의지팡이', '대천사'] },
-      runaan:     { id: 'runaan',     apiName: 'TFT_Item_RunaansHurricane',   lolId: '3085', name: '루난의 허리케인',   short: '루난',   recipe: ['bow', 'cloak'],  color: '#22d3ee', desc: '기본 공격 시 주변 적에게 탄환 추가 발사', aliases: ['루난의허리케인', '루난'] },
-      shiv:       { id: 'shiv',       apiName: 'TFT_Item_StatikkShiv',        lolId: '3087', name: '스태틱의 단검',     short: '스태틱', recipe: ['bow', 'tear'],   color: '#60a5fa', desc: '3회 공격마다 연쇄 번개 및 마저 파쇄', aliases: ['스태틱의단검', '스태틱'] },
-      guardbreak: { id: 'guardbreak', apiName: 'TFT_Item_PowerGauntlet',      lolId: '3078', name: '방패파괴자',       short: '방파',   recipe: ['belt', 'glove'], color: '#facc15', desc: '보호막 대상 공격 시 피해 증폭 증가', aliases: ['방패파괴자', '방파'] },
-      steadfast:  { id: 'steadfast',  apiName: 'TFT_Item_NightHarvester',     lolId: '3065', name: '굳건한 심장',       short: '굳심',   recipe: ['vest', 'glove'], color: '#a3e635', desc: '체력 50% 이상일 때 피해 감소 대폭 상승', aliases: ['굳건한심장', '굳심'] },
-      qss:        { id: 'qss',        apiName: 'TFT_Item_Quicksilver',        lolId: '3140', name: '수은',             short: '수은',   recipe: ['cloak', 'glove'],color: '#94a3b8', desc: '전투 초반 군중 제어 면역 + 공속 증가', aliases: ['수은'] },
-      tg:         { id: 'tg',         apiName: 'TFT_Item_ThiefsGloves',       lolId: '3051', name: '도적의 장갑',       short: '도장',   recipe: ['glove', 'glove'],color: '#fbbf24', desc: '매 라운드 무작위 완성 아이템 2개 장착', aliases: ['도적의장갑', '도장'] }
+      guinsoo:    { id: 'guinsoo',    apiIds: ['TFT_Item_GuinsoosRageblade'],                        lolId: '3124', name: '구인수의 격노검',   short: '구인수', recipe: ['bow', 'rod'],    color: '#f59e0b', desc: '공격 시 공격 속도 중첩 증가', aliases: ['구인수의격노검', '구인수'] },
+      ie:         { id: 'ie',         apiIds: ['TFT_Item_InfinityEdge'],                             lolId: '3031', name: '무한의 대검',       short: '무대',   recipe: ['bf', 'glove'],   color: '#ef4444', desc: '스킬 치명타 적용 및 공격력 증가', aliases: ['무한의대검', '무대'] },
+      lw:         { id: 'lw',         apiIds: ['TFT_Item_LastWhisper'],                              lolId: '3035', name: '최후의 속삭임',     short: '라위',   recipe: ['bow', 'glove'],  color: '#38bdf8', desc: '물리 피해 시 방어력 파쇄', aliases: ['최후의속삭임', '라위'] },
+      bt:         { id: 'bt',         apiIds: ['TFT_Item_Bloodthirster'],                            lolId: '3072', name: '피바라기',         short: '피바',   recipe: ['bf', 'cloak'],   color: '#dc2626', desc: '모든 피해 흡혈 + 체력 40% 보호막', aliases: ['피바라기', '피바'] },
+      titans:     { id: 'titans',     apiIds: ['TFT_Item_TitansResolve'],                            lolId: '3748', name: '거인의 결의',       short: '거결',   recipe: ['vest', 'bow'],   color: '#d97706', desc: '공격/피격 시 공격력·주문력·방마저 중첩', aliases: ['거인의결의', '거결'] },
+      sterak:     { id: 'sterak',     apiIds: ['TFT_Item_SteraksGage'],                              lolId: '3053', name: '스테락의 도전',     short: '스테락', recipe: ['bf', 'belt'],    color: '#e11d48', desc: '체력 60% 이하 시 최대 체력·공격력 증가', aliases: ['스테락의도전', '스테락'] },
+      shojin:     { id: 'shojin',     apiIds: ['TFT_Item_SpearOfShojin'],                            lolId: '3161', name: '쇼진의 창',         short: '쇼진',   recipe: ['bf', 'tear'],    color: '#0ea5e9', desc: '기본 공격 시 추가 마나 회복', aliases: ['쇼진의창', '쇼진'] },
+      blue:       { id: 'blue',       apiIds: ['TFT_Item_BlueBuff'],                                 lolId: '3070', name: '푸른 파수꾼',       short: '블루',   recipe: ['tear', 'tear'],  color: '#3b82f6', desc: '최대 마나 감소 및 처치 관여 시 피해량 증가', aliases: ['푸른파수꾼', '블루'] },
+      jg:         { id: 'jg',         apiIds: ['TFT_Item_JeweledGauntlet'],                          lolId: '4645', name: '보석 건틀릿',       short: '보건',   recipe: ['rod', 'glove'],  color: '#c084fc', desc: '스킬 치명타 적용 및 주문력 증가', aliases: ['보석건틀릿', '보건'] },
+      nashor:     { id: 'nashor',     apiIds: ['TFT_Item_Leviathan', 'TFT_Item_NashorsTooth'],       lolId: '3115', name: '내셔의 이빨',       short: '내셔',   recipe: ['bow', 'belt'],   color: '#a855f7', desc: '스킬 사용 후 공격 속도 대폭 증가', aliases: ['내셔의이빨', '내셔'] },
+      rabadon:    { id: 'rabadon',    apiIds: ['TFT_Item_RabadonsDeathcap'],                         lolId: '3089', name: '라바돈의 죽음모자', short: '데캡',   recipe: ['rod', 'rod'],    color: '#ec4899', desc: '주문력 및 피해 증폭 대폭 상승', aliases: ['라바돈의죽음모자', '데캡'] },
+      morello:    { id: 'morello',    apiIds: ['TFT_Item_Morellonomicon'],                           lolId: '3165', name: '모렐로노미콘',     short: '모렐로', recipe: ['rod', 'belt'],   color: '#f43f5e', desc: '공격/스킬 시 화상 및 치유 감소 부여', aliases: ['모렐로노미콘', '모렐로'] },
+      gunblade:   { id: 'gunblade',   apiIds: ['TFT_Item_HextechGunblade'],                          lolId: '3146', name: '마법공학 총검',     short: '총검',   recipe: ['bf', 'rod'],     color: '#14b8a6', desc: '피해 흡혈 및 아군 최저 체력 회복', aliases: ['마법공학총검', '총검'] },
+      redbuff:    { id: 'redbuff',    apiIds: ['TFT_Item_RapidFireCannon', 'TFT_Item_RedBuff'],      lolId: '3094', name: '붉은 덩굴정령',     short: '레드',   recipe: ['bow', 'bow'],    color: '#fb7185', desc: '공격 속도 대폭 증가 + 화상/치감', aliases: ['붉은덩굴정령', '레드', '고속연사포'] },
+      gs:         { id: 'gs',         apiIds: ['TFT_Item_MadredsBloodrazor'],                        lolId: '3036', name: '거인 학살자',       short: '거학',   recipe: ['bf', 'bow'],     color: '#fb923c', desc: '체력이 높은 적에게 추가 피해', aliases: ['거인학살자', '거학'] },
+      warmog:     { id: 'warmog',     apiIds: ['TFT_Item_WarmogsArmor'],                             lolId: '3083', name: '워모그의 갑옷',     short: '워모그', recipe: ['belt', 'belt'],  color: '#22c55e', desc: '최대 체력 대폭 증가', aliases: ['워모그의갑옷', '워모그'] },
+      gargoyle:   { id: 'gargoyle',   apiIds: ['TFT_Item_GargoyleStoneplate'],                       lolId: '3193', name: '가고일 돌갑옷',     short: '가고일', recipe: ['vest', 'cloak'], color: '#94a3b8', desc: '자신을 공격하는 적 수당 방마저 증가', aliases: ['가고일돌갑옷', '가고일'] },
+      sunfire:    { id: 'sunfire',    apiIds: ['TFT_Item_RedBuff', 'TFT_Item_SunfireCape'],          lolId: '3068', name: '태양불꽃 망토',     short: '태불망', recipe: ['vest', 'belt'],  color: '#f97316', desc: '주변 적에게 화상 및 치유 감소', aliases: ['태양불꽃망토', '태불망'] },
+      dclaw:      { id: 'dclaw',      apiIds: ['TFT_Item_DragonsClaw'],                              lolId: '4401', name: '용의 발톱',         short: '용발',   recipe: ['cloak', 'cloak'],color: '#06b6d4', desc: '마법 저항력 대폭 증가 + 주기적 체력 회복', aliases: ['용의발톱', '용발'] },
+      bramble:    { id: 'bramble',    apiIds: ['TFT_Item_BrambleVest'],                              lolId: '3076', name: '덤불 조끼',         short: '가갑',   recipe: ['vest', 'vest'],  color: '#eab308', desc: '방어력 대폭 증가 + 치명타 피해 감소', aliases: ['덤불조끼', '가갑', '덤불'] },
+      spark:      { id: 'spark',      apiIds: ['TFT_Item_IonicSpark'],                               lolId: '3102', name: '이온 충격기',       short: '이온',   recipe: ['rod', 'cloak'],  color: '#60a5fa', desc: '주변 적 마법 저항력 파쇄 및 스킬 피해', aliases: ['이온충격기', '이온'] },
+      evenshroud: { id: 'evenshroud', apiIds: ['TFT_Item_SpectralGauntlet'],                         lolId: '3001', name: '저녁갑주',         short: '저녁',   recipe: ['cloak', 'belt'], color: '#8b5cf6', desc: '주변 적 방어력 파쇄', aliases: ['저녁갑주', '저녁'] },
+      vow:        { id: 'vow',        apiIds: ['TFT_Item_FrozenHeart'],                              lolId: '3110', name: '수호자의 맹세',     short: '수맹',   recipe: ['vest', 'tear'],  color: '#2563eb', desc: '시작 마나 + 체력 40% 시 보호막/방마저', aliases: ['수호자의맹세', '수맹'] },
+      redemption: { id: 'redemption', apiIds: ['TFT_Item_SpiritVisage', 'TFT_Item_Redemption'],      lolId: '3065', name: '정령의 형상',       short: '정령',   recipe: ['tear', 'belt'],  color: '#34d399', desc: '주기적 체력 회복 및 피해 감소', aliases: ['정령의형상', '구원'] },
+      hoj:        { id: 'hoj',        apiIds: ['TFT_Item_UnstableConcoction'],                       lolId: '3123', name: '정의의 손길',       short: '정손',   recipe: ['tear', 'glove'], color: '#fbbf24', desc: '공격력/주문력 및 피해 흡혈 증가', aliases: ['정의의손길', '정손'] },
+      eon:        { id: 'eon',        apiIds: ['TFT_Item_GuardianAngel'],                            lolId: '3814', name: '밤의 끝자락',       short: '밤끝',   recipe: ['bf', 'vest'],    color: '#64748b', desc: '체력 60% 시 은신 및 해로운 효과 해제', aliases: ['밤의끝자락', '밤끝'] },
+      crownguard: { id: 'crownguard', apiIds: ['TFT_Item_Crownguard'],                               lolId: '4644', name: '크라운가드',       short: '크가',   recipe: ['vest', 'rod'],   color: '#c084fc', desc: '전투 시작 보호막, 파괴 시 주문력 증가', aliases: ['크라운가드', '크가'] },
+      adaptive:   { id: 'adaptive',   apiIds: ['TFT_Item_AdaptiveHelm'],                             lolId: '3190', name: '적응형 투구',       short: '적투',   recipe: ['tear', 'cloak'], color: '#2dd4bf', desc: '전열 방마저 / 후열 주문력+마나 회복', aliases: ['적응형투구', '적투'] },
+      deathblade: { id: 'deathblade', apiIds: ['TFT_Item_Deathblade'],                               lolId: '3074', name: '죽음의 검',         short: '죽검',   recipe: ['bf', 'bf'],      color: '#ef4444', desc: '공격력 및 피해 증폭 대폭 상승', aliases: ['죽음의검', '죽검'] },
+      archangel:  { id: 'archangel',  apiIds: ['TFT_Item_ArchangelsStaff'],                          lolId: '3003', name: '대천사의 지팡이',   short: '대천사', recipe: ['rod', 'tear'],   color: '#38bdf8', desc: '전투 중 5초마다 주문력 지속 증가', aliases: ['대천사의지팡이', '대천사'] },
+      runaan:     { id: 'runaan',     apiIds: ['TFT_Item_KrakenSlayer', 'TFT_Item_RunaansHurricane'],lolId: '6672', name: '크라켄의 분노',     short: '크라켄', recipe: ['bow', 'cloak'],  color: '#22d3ee', desc: '기본 공격 시 추가 물리 피해 및 중첩', aliases: ['크라켄의분노', '루난의허리케인', '루난'] },
+      shiv:       { id: 'shiv',       apiIds: ['TFT_Item_VoidStaff', 'TFT_Item_StatikkShiv'],        lolId: '3135', name: '공허의 지팡이',     short: '공허',   recipe: ['bow', 'tear'],   color: '#60a5fa', desc: '공격/스킬 시 마법 저항력 파쇄', aliases: ['공허의지팡이', '스태틱의단검', '스태틱'] },
+      guardbreak: { id: 'guardbreak', apiIds: ['TFT_Item_PowerGauntlet'],                            lolId: '3078', name: '타격대의 철퇴',     short: '방파',   recipe: ['belt', 'glove'], color: '#facc15', desc: '보호막 대상 공격 시 피해 증폭 증가', aliases: ['타격대의철퇴', '방패파괴자', '방파'] },
+      steadfast:  { id: 'steadfast',  apiIds: ['TFT_Item_NightHarvester'],                           lolId: '3065', name: '굳건한 심장',       short: '굳심',   recipe: ['vest', 'glove'], color: '#a3e635', desc: '체력 50% 이상일 때 피해 감소 대폭 상승', aliases: ['굳건한심장', '굳심'] },
+      qss:        { id: 'qss',        apiIds: ['TFT_Item_Quicksilver'],                              lolId: '3140', name: '수은',             short: '수은',   recipe: ['cloak', 'glove'],color: '#94a3b8', desc: '전투 초반 군중 제어 면역 + 공속 증가', aliases: ['수은'] },
+      tg:         { id: 'tg',         apiIds: ['TFT_Item_ThiefsGloves'],                             lolId: '3051', name: '도적의 장갑',       short: '도장',   recipe: ['glove', 'glove'],color: '#fbbf24', desc: '매 라운드 무작위 완성 아이템 2개 장착', aliases: ['도적의장갑', '도장'] }
     };
 
     /**
      * =========================================================================
-     * 2. 추천 메타 덱 15종 (S티어 5 / A티어 6 / B티어 4)
-     *    - 모든 기물은 Riot Data Dragon 유효 챔피언 ID만 사용하여 100% 초상화 로드
+     * 2. 챔피언 영문 ID 명시적 사전 & TFT 전용 기물 판별
      * =========================================================================
      */
-    const DEFAULT_COMPS = [
-      // ========================== S TIER (5 COMPS) ==========================
-      {
-        id: 'comp-01-enforcer-caitlyn-vi',
-        name: '6 집행자 케이틀린·바이',
-        tier: 'S',
-        playstyle: '패스트 8',
-        playstyleTag: '패스트 8',
-        stats: { avgPlace: 3.98, top4Rate: 59.4, winRate: 16.8, pickRate: 11.2 },
-        teamCode: '0110021003100410051006100710081000TFT',
-        carousel: ['bf', 'bow', 'glove', 'belt', 'vest'],
-        unlocks: [],
-        traits: [
-          { name: '집행자', count: 6, tier: 'gold' },
-          { name: '저격수', count: 2, tier: 'silver' },
-          { name: '투사', count: 2, tier: 'bronze' },
-          { name: '감시자', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '집행자 문장', tier: 'gold' },
-          { name: '계엄령', tier: 'prismatic' },
-          { name: '사이버네틱 이식술', tier: 'silver' }
-        ],
-        guide: {
-          s2: '2집행자 + 2저격수(매디/트위치)로 초반 연승을 노리며 케이틀린 AD 아이템(쇼진·무대)을 먼저 쥐어줍니다.',
-          s3: '3-2에 6레벨, 4-1에 7레벨을 찍고 바이와 4집행자를 맞춰 체력을 보존합니다.',
-          s4: '4-2에 8레벨 리롤로 바이 2성을 완성하고, 9레벨을 바라보며 케이틀린을 찾아 6집행자를 완성합니다.'
-        },
-        champions: [
-          { name: '케이틀린', ddKey: 'Caitlyn', cost: 5, stars: 2, role: 'carry', traits: ['집행자', '저격수'], items: ['shojin', 'ie', 'lw'] },
-          { name: '바이', ddKey: 'Vi', cost: 4, stars: 2, role: 'tank', traits: ['집행자', '투사'], items: ['bt', 'titans', 'sterak'] },
-          { name: '트위스티드 페이트', ddKey: 'TwistedFate', cost: 3, stars: 2, role: 'sub', traits: ['집행자'], items: ['morello', 'guinsoo'] },
-          { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, role: 'tank', traits: ['감시자'], items: ['warmog', 'gargoyle'] },
-          { name: '트위치', ddKey: 'Twitch', cost: 4, stars: 2, role: 'sub', traits: ['저격수'], items: [] },
-          { name: '카밀', ddKey: 'Camille', cost: 2, stars: 2, role: 'front', traits: ['집행자'], items: [] },
-          { name: '제이스', ddKey: 'Jayce', cost: 5, stars: 1, role: 'front', traits: ['집행자', '투사'], items: [] },
-          { name: '브라움', ddKey: 'Braum', cost: 3, stars: 2, role: 'front', traits: ['감시자'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '카밀', ddKey: 'Camille', cost: 2, stars: 2, row: 0, col: 2, items: ['bt'] },
-            { name: '브라움', ddKey: 'Braum', cost: 3, stars: 1, row: 0, col: 4, items: ['warmog'] },
-            { name: '트위스티드 페이트', ddKey: 'TwistedFate', cost: 3, stars: 1, row: 3, col: 1, items: [] },
-            { name: '트위치', ddKey: 'Twitch', cost: 4, stars: 1, row: 3, col: 6, items: ['shojin', 'ie'] }
-          ],
-          mid: [
-            { name: '카밀', ddKey: 'Camille', cost: 2, stars: 2, row: 0, col: 1, items: [] },
-            { name: '바이', ddKey: 'Vi', cost: 4, stars: 1, row: 0, col: 2, items: ['bt', 'titans'] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 1, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '브라움', ddKey: 'Braum', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '트위스티드 페이트', ddKey: 'TwistedFate', cost: 3, stars: 2, row: 3, col: 0, items: ['morello'] },
-            { name: '트위치', ddKey: 'Twitch', cost: 4, stars: 1, row: 3, col: 6, items: ['shojin', 'ie'] }
-          ],
-          final: [
-            { name: '카밀', ddKey: 'Camille', cost: 2, stars: 2, row: 0, col: 1, items: [] },
-            { name: '바이', ddKey: 'Vi', cost: 4, stars: 2, row: 0, col: 2, items: ['bt', 'titans', 'sterak'] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '브라움', ddKey: 'Braum', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '제이스', ddKey: 'Jayce', cost: 5, stars: 1, row: 0, col: 5, items: [] },
-            { name: '트위스티드 페이트', ddKey: 'TwistedFate', cost: 3, stars: 2, row: 3, col: 0, items: ['morello', 'guinsoo'] },
-            { name: '트위치', ddKey: 'Twitch', cost: 4, stars: 2, row: 3, col: 5, items: [] },
-            { name: '케이틀린', ddKey: 'Caitlyn', cost: 5, stars: 2, row: 3, col: 6, items: ['shojin', 'ie', 'lw'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-02-rebel-jinx-zoe',
-        name: '6 반군 징크스·조이',
-        tier: 'S',
-        playstyle: '패스트 8',
-        playstyleTag: '패스트 8',
-        stats: { avgPlace: 4.05, top4Rate: 58.1, winRate: 15.9, pickRate: 10.6 },
-        teamCode: '0210021103120413051406150716081700TFT',
-        carousel: ['tear', 'bf', 'rod', 'belt', 'vest'],
-        unlocks: [],
-        traits: [
-          { name: '반군', count: 7, tier: 'gold' },
-          { name: '감시자', count: 2, tier: 'silver' },
-          { name: '마법사', count: 2, tier: 'bronze' },
-          { name: '매복자', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '반군 문장', tier: 'gold' },
-          { name: '보석 연꽃', tier: 'prismatic' },
-          { name: '판도라의 아이템', tier: 'silver' }
-        ],
-        guide: {
-          s2: '이렐리아·벡스·세트 3반군으로 초반을 넘기며 쇼진·보건을 이즈리얼/벡스에게 임시 장착합니다.',
-          s3: '3-2에 6레벨 5반군을 맞추고 앞라인 2성으로 피관리를 하며 8레벨 자금을 모읍니다.',
-          s4: '4-2에 8레벨 리롤로 일라오이·조이 2성을 찍고 징크스 1성만 붙어도 7반군 파워로 9레벨을 노립니다.'
-        },
-        champions: [
-          { name: '징크스', ddKey: 'Jinx', cost: 5, stars: 2, role: 'carry', traits: ['반군', '매복자'], items: ['shojin', 'ie', 'lw'] },
-          { name: '조이', ddKey: 'Zoe', cost: 4, stars: 2, role: 'sub', traits: ['반군', '마법사'], items: ['shojin', 'jg', 'rabadon'] },
-          { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, role: 'tank', traits: ['반군', '감시자'], items: ['warmog', 'gargoyle', 'spark'] },
-          { name: '에코', ddKey: 'Ekko', cost: 4, stars: 2, role: 'sub', traits: ['매복자'], items: [] },
-          { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 2, role: 'sub', traits: ['반군'], items: [] },
-          { name: '이렐리아', ddKey: 'Irelia', cost: 1, stars: 2, role: 'front', traits: ['반군', '감시자'], items: [] },
-          { name: '세트', ddKey: 'Sett', cost: 2, stars: 2, role: 'front', traits: ['반군'], items: [] },
-          { name: '아칼리', ddKey: 'Akali', cost: 2, stars: 2, role: 'front', traits: ['반군'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '이렐리아', ddKey: 'Irelia', cost: 1, stars: 2, row: 0, col: 2, items: ['warmog'] },
-            { name: '세트', ddKey: 'Sett', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '아칼리', ddKey: 'Akali', cost: 2, stars: 1, row: 1, col: 5, items: [] },
-            { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 1, row: 3, col: 6, items: ['shojin', 'ie'] }
-          ],
-          mid: [
-            { name: '이렐리아', ddKey: 'Irelia', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 1, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '세트', ddKey: 'Sett', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '아칼리', ddKey: 'Akali', cost: 2, stars: 2, row: 1, col: 5, items: [] },
-            { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 2, row: 3, col: 0, items: [] },
-            { name: '조이', ddKey: 'Zoe', cost: 4, stars: 1, row: 3, col: 6, items: ['shojin', 'jg'] }
-          ],
-          final: [
-            { name: '이렐리아', ddKey: 'Irelia', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '세트', ddKey: 'Sett', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle', 'spark'] },
-            { name: '에코', ddKey: 'Ekko', cost: 4, stars: 2, row: 0, col: 5, items: [] },
-            { name: '아칼리', ddKey: 'Akali', cost: 2, stars: 2, row: 1, col: 6, items: [] },
-            { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 2, row: 3, col: 0, items: [] },
-            { name: '조이', ddKey: 'Zoe', cost: 4, stars: 2, row: 3, col: 5, items: ['shojin', 'jg', 'rabadon'] },
-            { name: '징크스', ddKey: 'Jinx', cost: 5, stars: 2, row: 3, col: 6, items: ['shojin', 'ie', 'lw'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-03-blackrose-heimer-malz',
-        name: '검은 장미단 하이머딩거·말자하',
-        tier: 'S',
-        playstyle: '패스트 8',
-        playstyleTag: '패스트 8',
-        stats: { avgPlace: 4.11, top4Rate: 57.5, winRate: 15.2, pickRate: 9.8 },
-        teamCode: '0310021103120413051406150716081700TFT',
-        carousel: ['tear', 'rod', 'belt', 'vest', 'cloak'],
-        unlocks: [],
-        traits: [
-          { name: '검은 장미단', count: 5, tier: 'gold' },
-          { name: '선구자', count: 4, tier: 'silver' },
-          { name: '마법사', count: 2, tier: 'bronze' },
-          { name: '주시자', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '검은 장미단 문장', tier: 'gold' },
-          { name: '마력 집중', tier: 'prismatic' },
-          { name: '재생의 바람', tier: 'silver' }
-        ],
-        guide: {
-          s2: '모르가나·블라디미르·카시오페아로 3검은 장미단을 빠르게 켜고 블루/대천사 재료를 우선 확보합니다.',
-          s3: '3스테이지에 엘리스가 일찍 뜨면 4검은 장미단으로 압도적인 중반 파워를 가져갑니다.',
-          s4: '4-2에 8레벨 리롤로 하이머딩거·엘리스 2성을 완성하고, 르블랑과 말자하를 추가해 5검은 장미단을 완성합니다.'
-        },
-        champions: [
-          { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 2, role: 'carry', traits: ['선구자'], items: ['blue', 'archangel', 'gunblade'] },
-          { name: '말자하', ddKey: 'Malzahar', cost: 5, stars: 2, role: 'sub', traits: ['선구자'], items: ['shojin', 'morello', 'rabadon'] },
-          { name: '엘리스', ddKey: 'Elise', cost: 4, stars: 2, role: 'tank', traits: ['검은 장미단'], items: ['warmog', 'gargoyle', 'spark'] },
-          { name: '르블랑', ddKey: 'Leblanc', cost: 5, stars: 1, role: 'sub', traits: ['검은 장미단', '마법사'], items: [] },
-          { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, role: 'front', traits: ['검은 장미단', '주시자'], items: [] },
-          { name: '카시오페아', ddKey: 'Cassiopeia', cost: 3, stars: 2, role: 'sub', traits: ['검은 장미단'], items: [] },
-          { name: '모르가나', ddKey: 'Morgana', cost: 1, stars: 2, role: 'sub', traits: ['검은 장미단', '선구자'], items: [] },
-          { name: '누누', ddKey: 'Nunu', cost: 3, stars: 2, role: 'front', traits: ['선구자'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 2, items: ['warmog'] },
-            { name: '누누', ddKey: 'Nunu', cost: 3, stars: 1, row: 0, col: 4, items: [] },
-            { name: '모르가나', ddKey: 'Morgana', cost: 1, stars: 2, row: 3, col: 1, items: [] },
-            { name: '카시오페아', ddKey: 'Cassiopeia', cost: 3, stars: 1, row: 3, col: 6, items: ['blue', 'archangel'] }
-          ],
-          mid: [
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '엘리스', ddKey: 'Elise', cost: 4, stars: 1, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '누누', ddKey: 'Nunu', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '모르가나', ddKey: 'Morgana', cost: 1, stars: 2, row: 3, col: 0, items: [] },
-            { name: '카시오페아', ddKey: 'Cassiopeia', cost: 3, stars: 2, row: 3, col: 5, items: [] },
-            { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 1, row: 3, col: 6, items: ['blue', 'archangel'] }
-          ],
-          final: [
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '엘리스', ddKey: 'Elise', cost: 4, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle', 'spark'] },
-            { name: '누누', ddKey: 'Nunu', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '모르가나', ddKey: 'Morgana', cost: 1, stars: 2, row: 3, col: 0, items: [] },
-            { name: '카시오페아', ddKey: 'Cassiopeia', cost: 3, stars: 2, row: 3, col: 1, items: [] },
-            { name: '르블랑', ddKey: 'Leblanc', cost: 5, stars: 1, row: 3, col: 4, items: [] },
-            { name: '말자하', ddKey: 'Malzahar', cost: 5, stars: 2, row: 3, col: 5, items: ['shojin', 'morello', 'rabadon'] },
-            { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 2, row: 3, col: 6, items: ['blue', 'archangel', 'gunblade'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-04-family-darius-draven',
-        name: '가족·감시자 다리우스·드레이븐 리롤',
-        tier: 'S',
-        playstyle: '리롤',
-        playstyleTag: '5렙 리롤',
-        stats: { avgPlace: 4.16, top4Rate: 56.9, winRate: 14.5, pickRate: 9.1 },
-        teamCode: '0410021103120413051406150716081700TFT',
-        carousel: ['bf', 'bow', 'cloak', 'vest', 'glove'],
-        unlocks: [],
-        traits: [
-          { name: '정복자', count: 4, tier: 'gold' },
-          { name: '주시자', count: 4, tier: 'silver' },
-          { name: '투사', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '별이 빛나는 밤', tier: 'gold' },
-          { name: '피의 갈증', tier: 'prismatic' },
-          { name: '교환의 장', tier: 'gold' }
-        ],
-        guide: {
-          s2: '2스테이지에 절대 레벨업을 하지 않고 다리우스·드레이븐 페어를 모으며 50골드 이자를 쌓습니다.',
-          s3: '3-1 돌거북 이후 5레벨에서 다리우스·드레이븐 3성작을 노립니다. 3성 완성 즉시 연승 전환합니다.',
-          s4: '7~8레벨까지 빠르게 올려 바이·가렌·징크스를 추가해 앞라인과 후반 화력을 보강합니다.'
-        },
-        champions: [
-          { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 3, role: 'carry', traits: ['정복자', '주시자'], items: ['bt', 'titans', 'sterak'] },
-          { name: '드레이븐', ddKey: 'Draven', cost: 1, stars: 3, role: 'carry', traits: ['정복자', '투사'], items: ['guinsoo', 'ie', 'lw'] },
-          { name: '바이', ddKey: 'Vi', cost: 4, stars: 2, role: 'tank', traits: ['투사'], items: ['warmog', 'sunfire'] },
-          { name: '가렌', ddKey: 'Garen', cost: 4, stars: 2, role: 'tank', traits: ['주시자'], items: ['gargoyle'] },
-          { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, role: 'front', traits: ['정복자'], items: [] },
-          { name: '모데카이저', ddKey: 'Mordekaiser', cost: 5, stars: 1, role: 'front', traits: ['정복자'], items: [] },
-          { name: '아무무', ddKey: 'Amumu', cost: 1, stars: 2, role: 'front', traits: ['주시자'], items: [] },
-          { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, role: 'front', traits: ['주시자'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '아무무', ddKey: 'Amumu', cost: 1, stars: 2, row: 0, col: 2, items: [] },
-            { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 2, row: 0, col: 3, items: ['bt', 'titans'] },
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '드레이븐', ddKey: 'Draven', cost: 1, stars: 2, row: 3, col: 6, items: ['guinsoo', 'ie'] }
-          ],
-          mid: [
-            { name: '아무무', ddKey: 'Amumu', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 3, row: 0, col: 2, items: ['bt', 'titans', 'sterak'] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, row: 0, col: 3, items: ['warmog'] },
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '바이', ddKey: 'Vi', cost: 4, stars: 1, row: 0, col: 5, items: [] },
-            { name: '드레이븐', ddKey: 'Draven', cost: 1, stars: 3, row: 3, col: 6, items: ['guinsoo', 'ie', 'lw'] }
-          ],
-          final: [
-            { name: '아무무', ddKey: 'Amumu', cost: 1, stars: 2, row: 0, col: 0, items: [] },
-            { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 3, row: 0, col: 1, items: ['bt', 'titans', 'sterak'] },
-            { name: '가렌', ddKey: 'Garen', cost: 4, stars: 2, row: 0, col: 2, items: ['gargoyle'] },
-            { name: '바이', ddKey: 'Vi', cost: 4, stars: 2, row: 0, col: 3, items: ['warmog', 'sunfire'] },
-            { name: '모데카이저', ddKey: 'Mordekaiser', cost: 5, stars: 1, row: 0, col: 4, items: [] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, row: 0, col: 5, items: [] },
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 1, col: 3, items: [] },
-            { name: '드레이븐', ddKey: 'Draven', cost: 1, stars: 3, row: 3, col: 6, items: ['guinsoo', 'ie', 'lw'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-05-emissary-corki-garen',
-        name: '사절·포병대 코르키·가렌',
-        tier: 'S',
-        playstyle: '패스트 8',
-        playstyleTag: '패스트 8',
-        stats: { avgPlace: 4.19, top4Rate: 56.2, winRate: 14.9, pickRate: 8.7 },
-        teamCode: '0510021103120413051406150716081700TFT',
-        carousel: ['bf', 'bow', 'glove', 'belt', 'vest'],
-        unlocks: [],
-        traits: [
-          { name: '사절', count: 4, tier: 'gold' },
-          { name: '포병대', count: 2, tier: 'silver' },
-          { name: '주시자', count: 2, tier: 'bronze' },
-          { name: '마법사', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '사절의 축복', tier: 'gold' },
-          { name: '망원경', tier: 'prismatic' },
-          { name: '단결된 의지', tier: 'gold' }
-        ],
-        guide: {
-          s2: '트리스타나 2성에 코르키 아이템(무대·라위)을 먼저 쥐어주고 2포병대 + 2주시자로 빌드업합니다.',
-          s3: '3스테이지에 사절 기물(트리스타나·나미)을 모으며 8레벨까지 돈을 아낍니다.',
-          s4: '4-2에 8레벨 리롤로 가렌·코르키 2성을 완성하고 가렌의 체력 버프를 앞라인에 집중 배치합니다.'
-        },
-        champions: [
-          { name: '코르키', ddKey: 'Corki', cost: 4, stars: 2, role: 'carry', traits: ['포병대'], items: ['ie', 'lw', 'gs'] },
-          { name: '가렌', ddKey: 'Garen', cost: 4, stars: 2, role: 'tank', traits: ['사절', '주시자'], items: ['warmog', 'gargoyle', 'sunfire'] },
-          { name: '나미', ddKey: 'Nami', cost: 3, stars: 2, role: 'sub', traits: ['사절', '마법사'], items: ['shojin', 'morello'] },
-          { name: '트리스타나', ddKey: 'Tristana', cost: 2, stars: 2, role: 'sub', traits: ['사절', '포병대'], items: [] },
-          { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, role: 'front', traits: ['마법사'], items: [] },
-          { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, role: 'front', traits: ['감시자'], items: [] },
-          { name: '럼블', ddKey: 'Rumble', cost: 5, stars: 1, role: 'front', traits: ['감시자'], items: [] },
-          { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 2, role: 'front', traits: ['주시자'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 2, row: 0, col: 2, items: ['warmog'] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 1, row: 0, col: 4, items: [] },
-            { name: '나미', ddKey: 'Nami', cost: 3, stars: 1, row: 3, col: 1, items: [] },
-            { name: '트리스타나', ddKey: 'Tristana', cost: 2, stars: 2, row: 3, col: 6, items: ['ie', 'lw'] }
-          ],
-          mid: [
-            { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '가렌', ddKey: 'Garen', cost: 4, stars: 1, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '나미', ddKey: 'Nami', cost: 3, stars: 2, row: 3, col: 0, items: ['shojin'] },
-            { name: '트리스타나', ddKey: 'Tristana', cost: 2, stars: 2, row: 3, col: 5, items: [] },
-            { name: '코르키', ddKey: 'Corki', cost: 4, stars: 1, row: 3, col: 6, items: ['ie', 'lw'] }
-          ],
-          final: [
-            { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, row: 0, col: 2, items: [] },
-            { name: '가렌', ddKey: 'Garen', cost: 4, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle', 'sunfire'] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, row: 0, col: 4, items: [] },
-            { name: '럼블', ddKey: 'Rumble', cost: 5, stars: 1, row: 0, col: 5, items: [] },
-            { name: '나미', ddKey: 'Nami', cost: 3, stars: 2, row: 3, col: 0, items: ['shojin', 'morello'] },
-            { name: '트리스타나', ddKey: 'Tristana', cost: 2, stars: 2, row: 3, col: 5, items: [] },
-            { name: '코르키', ddKey: 'Corki', cost: 4, stars: 2, row: 3, col: 6, items: ['ie', 'lw', 'gs'] }
-          ]
-        }
-      },
+    const EXPLICIT_DD_KEYS = {
+      '오공': 'MonkeyKing', '카이사': 'Kaisa', '크산테': 'KSante',
+      '트위스티드 페이트': 'TwistedFate', '리 신': 'LeeSin', '미스 포츈': 'MissFortune',
+      '문도 박사': 'DrMundo', '레나타 글라스크': 'Renata', '누누와 윌럼프': 'Nunu',
+      '벨베스': 'Belveth', '르블랑': 'Leblanc', '코그모': 'KogMaw',
+      '카직스': 'Khazix', '초가스': 'Chogath', '벨코즈': 'Velkoz',
+      '아우렐리온 솔': 'AurelionSol', '자르반 4세': 'JarvanIV', '신 짜오': 'XinZhao',
+      '마스터 이': 'MasterYi', '탐 켄치': 'TahmKench', '멜': 'Mel',
+      '오로라': 'Aurora', '유나라': 'Yunara',
+      '잭스': 'Jax', '릴리아': 'Lillia', '케넨': 'Kennen', '나서스': 'Nasus',
+      '레오나': 'Leona', '바이': 'Vi', '바드': 'Bard', '진': 'Jhin',
+      '사미라': 'Samira', '쓰레쉬': 'Thresh', '블라디미르': 'Vladimir', '카타리나': 'Katarina',
+      '아펠리오스': 'Aphelios', '케일': 'Kayle', '모데카이저': 'Mordekaiser', '요릭': 'Yorick',
+      '비에고': 'Viego', '올라프': 'Olaf', '카서스': 'Karthus', '애쉬': 'Ashe',
+      '베인': 'Vayne', '파이크': 'Pyke', '스웨인': 'Swain', '카밀': 'Camille',
+      '바루스': 'Varus', '아리': 'Ahri', '아칼리': 'Akali', '이블린': 'Evelynn',
+      '그라가스': 'Gragas', '니코': 'Neeko', '렐': 'Rell', '그웬': 'Gwen',
+      '징크스': 'Jinx', '쉬바나': 'Shyvana', '애니': 'Annie', '직스': 'Ziggs',
+      '룰루': 'Lulu', '트리스타나': 'Tristana', '티모': 'Teemo', '드레이븐': 'Draven',
+      '브라움': 'Braum', '일라오이': 'Illaoi', '유미': 'Yuumi', '나르': 'Gnar',
+      '타릭': 'Taric', '자크': 'Zac', '야스오': 'Yasuo', '요네': 'Yone',
+      '케인': 'Kayn', '레넥톤': 'Renekton', '그레이브즈': 'Graves', '신드라': 'Syndra',
+      '탈리야': 'Taliyah', '키아나': 'Qiyana', '에코': 'Ekko', '세나': 'Senna',
+      '이즈리얼': 'Ezreal', '세트': 'Sett', '자야': 'Xayah', '잔나': 'Janna',
+      '루시안': 'Lucian', '브라이어': 'Briar', '럭스': 'Lux', '갈리오': 'Galio',
+      '말자하': 'Malzahar', '제리': 'Zeri', '니달리': 'Nidalee', '소나': 'Sona',
+      '라칸': 'Rakan', '세라핀': 'Seraphine'
+    };
 
-      // ========================== A TIER (6 COMPS) ==========================
-      {
-        id: 'comp-06-scrap-ekko-corki',
-        name: '6 고물상 에코·코르키',
-        tier: 'A',
-        playstyle: '패스트 8',
-        playstyleTag: '패스트 8',
-        stats: { avgPlace: 4.27, top4Rate: 54.8, winRate: 13.7, pickRate: 7.9 },
-        teamCode: '0610021103120413051406150716081700TFT',
-        carousel: ['rod', 'bf', 'belt', 'glove', 'bow'],
-        unlocks: [],
-        traits: [
-          { name: '고물상', count: 6, tier: 'gold' },
-          { name: '포병대', count: 2, tier: 'silver' },
-          { name: '감시자', count: 2, tier: 'bronze' },
-          { name: '매복자', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '고물상 문장', tier: 'gold' },
-          { name: '아이템 꾸러미', tier: 'prismatic' },
-          { name: '행운의 장갑', tier: 'gold' }
-        ],
-        guide: {
-          s2: '트런들·직스·갱플랭크로 초반부터 고물상 시너지를 켜고 재료 아이템을 분산 배치해 보호막을 극대화합니다.',
-          s3: '3스테이지에 4고물상을 유지하며 연승을 타고 8레벨 자금을 넉넉히 확보합니다.',
-          s4: '4-2에 8레벨 리롤로 에코·코르키 2성을 완성하고, 럼블이 붙으면 6고물상 완성으로 1등을 노립니다.'
-        },
-        champions: [
-          { name: '에코', ddKey: 'Ekko', cost: 4, stars: 2, role: 'carry', traits: ['고물상', '매복자'], items: ['jg', 'hoj', 'crownguard'] },
-          { name: '코르키', ddKey: 'Corki', cost: 4, stars: 2, role: 'carry', traits: ['고물상', '포병대'], items: ['ie', 'lw', 'redbuff'] },
-          { name: '럼블', ddKey: 'Rumble', cost: 5, stars: 1, role: 'tank', traits: ['고물상', '감시자'], items: ['bt', 'titans'] },
-          { name: '갱플랭크', ddKey: 'Gangplank', cost: 3, stars: 2, role: 'front', traits: ['고물상', '포병대'], items: [] },
-          { name: '트런들', ddKey: 'Trundle', cost: 1, stars: 2, role: 'front', traits: ['고물상'], items: [] },
-          { name: '직스', ddKey: 'Ziggs', cost: 2, stars: 2, role: 'sub', traits: ['고물상'], items: [] },
-          { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, role: 'front', traits: ['감시자'], items: [] },
-          { name: '징크스', ddKey: 'Jinx', cost: 5, stars: 1, role: 'sub', traits: ['매복자'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '트런들', ddKey: 'Trundle', cost: 1, stars: 2, row: 0, col: 2, items: ['bt'] },
-            { name: '갱플랭크', ddKey: 'Gangplank', cost: 3, stars: 1, row: 0, col: 4, items: ['ie'] },
-            { name: '직스', ddKey: 'Ziggs', cost: 2, stars: 2, row: 3, col: 5, items: ['jg'] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 1, row: 0, col: 3, items: [] }
-          ],
-          mid: [
-            { name: '트런들', ddKey: 'Trundle', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 1, row: 0, col: 3, items: [] },
-            { name: '갱플랭크', ddKey: 'Gangplank', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '에코', ddKey: 'Ekko', cost: 4, stars: 1, row: 0, col: 5, items: ['jg', 'hoj'] },
-            { name: '직스', ddKey: 'Ziggs', cost: 2, stars: 2, row: 3, col: 1, items: [] },
-            { name: '코르키', ddKey: 'Corki', cost: 4, stars: 1, row: 3, col: 6, items: ['ie', 'lw'] }
-          ],
-          final: [
-            { name: '트런들', ddKey: 'Trundle', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, row: 0, col: 2, items: [] },
-            { name: '럼블', ddKey: 'Rumble', cost: 5, stars: 1, row: 0, col: 3, items: ['bt', 'titans'] },
-            { name: '갱플랭크', ddKey: 'Gangplank', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '에코', ddKey: 'Ekko', cost: 4, stars: 2, row: 0, col: 5, items: ['jg', 'hoj', 'crownguard'] },
-            { name: '직스', ddKey: 'Ziggs', cost: 2, stars: 2, row: 3, col: 0, items: [] },
-            { name: '징크스', ddKey: 'Jinx', cost: 5, stars: 1, row: 3, col: 5, items: [] },
-            { name: '코르키', ddKey: 'Corki', cost: 4, stars: 2, row: 3, col: 6, items: ['ie', 'lw', 'redbuff'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-07-experiment-twitch-mundo',
-        name: '실험체·저격수 트위치·문도',
-        tier: 'A',
-        playstyle: '패스트 8',
-        playstyleTag: '패스트 8',
-        stats: { avgPlace: 4.31, top4Rate: 54.1, winRate: 13.4, pickRate: 7.4 },
-        teamCode: '0710021103120413051406150716081700TFT',
-        carousel: ['bow', 'bf', 'belt', 'cloak', 'vest'],
-        unlocks: [],
-        traits: [
-          { name: '실험체', count: 5, tier: 'gold' },
-          { name: '난동꾼', count: 4, tier: 'silver' },
-          { name: '저격수', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '실험체 문장', tier: 'gold' },
-          { name: '거대한 힘', tier: 'gold' },
-          { name: '저격수의 집중', tier: 'prismatic' }
-        ],
-        guide: {
-          s2: '자이라·우르곳·누누로 3실험체 칸을 활용해 초반을 버티며 구인수·레드 재료를 우선 확보합니다.',
-          s3: '3스테이지에 난동꾼 앞라인을 보강하며 8레벨까지 빠르게 레벨업합니다.',
-          s4: '4-2에 8레벨 리롤로 트위치·문도 박사 2성을 완성하고, 실험체 칸에 문도·트위치·누누를 배치합니다.'
-        },
-        champions: [
-          { name: '트위치', ddKey: 'Twitch', cost: 4, stars: 2, role: 'carry', traits: ['실험체', '저격수'], items: ['guinsoo', 'ie', 'redbuff'] },
-          { name: '문도 박사', ddKey: 'DrMundo', cost: 4, stars: 2, role: 'tank', traits: ['실험체', '난동꾼'], items: ['warmog', 'dclaw', 'bramble'] },
-          { name: '케이틀린', ddKey: 'Caitlyn', cost: 5, stars: 1, role: 'sub', traits: ['저격수'], items: ['lw'] },
-          { name: '누누', ddKey: 'Nunu', cost: 3, stars: 2, role: 'front', traits: ['실험체', '난동꾼'], items: [] },
-          { name: '우르곳', ddKey: 'Urgot', cost: 2, stars: 2, role: 'front', traits: ['실험체'], items: [] },
-          { name: '자이라', ddKey: 'Zyra', cost: 1, stars: 2, role: 'sub', traits: ['실험체'], items: [] },
-          { name: '엘리스', ddKey: 'Elise', cost: 4, stars: 2, role: 'front', traits: ['난동꾼'], items: [] },
-          { name: '세트', ddKey: 'Sett', cost: 2, stars: 2, role: 'front', traits: ['난동꾼'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '세트', ddKey: 'Sett', cost: 2, stars: 2, row: 0, col: 2, items: ['warmog'] },
-            { name: '우르곳', ddKey: 'Urgot', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '누누', ddKey: 'Nunu', cost: 3, stars: 1, row: 0, col: 3, items: [] },
-            { name: '자이라', ddKey: 'Zyra', cost: 1, stars: 2, row: 3, col: 6, items: ['guinsoo'] }
-          ],
-          mid: [
-            { name: '세트', ddKey: 'Sett', cost: 2, stars: 2, row: 0, col: 1, items: [] },
-            { name: '누누', ddKey: 'Nunu', cost: 3, stars: 2, row: 0, col: 2, items: [] },
-            { name: '문도 박사', ddKey: 'DrMundo', cost: 4, stars: 1, row: 0, col: 3, items: ['warmog', 'dclaw'] },
-            { name: '우르곳', ddKey: 'Urgot', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '자이라', ddKey: 'Zyra', cost: 1, stars: 2, row: 3, col: 0, items: [] },
-            { name: '트위치', ddKey: 'Twitch', cost: 4, stars: 1, row: 3, col: 6, items: ['guinsoo', 'ie'] }
-          ],
-          final: [
-            { name: '세트', ddKey: 'Sett', cost: 2, stars: 2, row: 0, col: 1, items: [] },
-            { name: '누누', ddKey: 'Nunu', cost: 3, stars: 2, row: 0, col: 2, items: [] },
-            { name: '문도 박사', ddKey: 'DrMundo', cost: 4, stars: 2, row: 0, col: 3, items: ['warmog', 'dclaw', 'bramble'] },
-            { name: '엘리스', ddKey: 'Elise', cost: 4, stars: 2, row: 0, col: 4, items: [] },
-            { name: '우르곳', ddKey: 'Urgot', cost: 2, stars: 2, row: 0, col: 5, items: [] },
-            { name: '자이라', ddKey: 'Zyra', cost: 1, stars: 2, row: 3, col: 0, items: [] },
-            { name: '케이틀린', ddKey: 'Caitlyn', cost: 5, stars: 1, row: 3, col: 5, items: ['lw'] },
-            { name: '트위치', ddKey: 'Twitch', cost: 4, stars: 2, row: 3, col: 6, items: ['guinsoo', 'ie', 'redbuff'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-08-visionary-heimer-illaoi',
-        name: '6 선구자 하이머딩거·일라오이',
-        tier: 'A',
-        playstyle: '패스트 8',
-        playstyleTag: '패스트 8',
-        stats: { avgPlace: 4.34, top4Rate: 53.5, winRate: 13.1, pickRate: 6.8 },
-        teamCode: '0810021103120413051406150716081700TFT',
-        carousel: ['tear', 'rod', 'belt', 'vest', 'cloak'],
-        unlocks: [],
-        traits: [
-          { name: '선구자', count: 6, tier: 'gold' },
-          { name: '감시자', count: 4, tier: 'silver' },
-          { name: '난동꾼', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '선구자 문장', tier: 'gold' },
-          { name: '마나 순환', tier: 'gold' },
-          { name: '보석 연꽃', tier: 'prismatic' }
-        ],
-        guide: {
-          s2: '벡스·모르가나·렐·신지드로 4선구자 또는 2감시자 빌드업을 하며 여눈·지팡이를 모읍니다.',
-          s3: '3스테이지에 앞라인 감시자 2성으로 버티며 8레벨 자금을 확보합니다.',
-          s4: '4-2에 8레벨 리롤로 하이머딩거·일라오이 2성을 찍고 6선구자 마나 회전력으로 장기전을 압도합니다.'
-        },
-        champions: [
-          { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 2, role: 'carry', traits: ['선구자'], items: ['blue', 'archangel', 'jg'] },
-          { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, role: 'tank', traits: ['감시자'], items: ['warmog', 'gargoyle', 'dclaw'] },
-          { name: '말자하', ddKey: 'Malzahar', cost: 5, stars: 1, role: 'sub', traits: ['선구자'], items: ['morello', 'shojin'] },
-          { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, role: 'front', traits: ['선구자', '감시자'], items: [] },
-          { name: '누누', ddKey: 'Nunu', cost: 3, stars: 2, role: 'front', traits: ['선구자', '난동꾼'], items: [] },
-          { name: '신지드', ddKey: 'Singed', cost: 1, stars: 2, role: 'front', traits: ['감시자'], items: [] },
-          { name: '모르가나', ddKey: 'Morgana', cost: 1, stars: 2, role: 'sub', traits: ['선구자'], items: [] },
-          { name: '벡스', ddKey: 'Vex', cost: 1, stars: 2, role: 'sub', traits: ['선구자'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '신지드', ddKey: 'Singed', cost: 1, stars: 2, row: 0, col: 2, items: ['warmog'] },
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '모르가나', ddKey: 'Morgana', cost: 1, stars: 2, row: 3, col: 1, items: [] },
-            { name: '벡스', ddKey: 'Vex', cost: 1, stars: 2, row: 3, col: 6, items: ['blue', 'archangel'] }
-          ],
-          mid: [
-            { name: '신지드', ddKey: 'Singed', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 1, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '누누', ddKey: 'Nunu', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '벡스', ddKey: 'Vex', cost: 1, stars: 2, row: 3, col: 0, items: [] },
-            { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 1, row: 3, col: 6, items: ['blue', 'archangel'] }
-          ],
-          final: [
-            { name: '신지드', ddKey: 'Singed', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle', 'dclaw'] },
-            { name: '누누', ddKey: 'Nunu', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '모르가나', ddKey: 'Morgana', cost: 1, stars: 2, row: 3, col: 0, items: [] },
-            { name: '벡스', ddKey: 'Vex', cost: 1, stars: 2, row: 3, col: 1, items: [] },
-            { name: '말자하', ddKey: 'Malzahar', cost: 5, stars: 1, row: 3, col: 5, items: ['morello', 'shojin'] },
-            { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 2, row: 3, col: 6, items: ['blue', 'archangel', 'jg'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-09-automata-kogmaw-blitz',
-        name: '감시자·주시자 코그모·블리츠크랭크',
-        tier: 'A',
-        playstyle: '리롤',
-        playstyleTag: '7렙 3코 리롤',
-        stats: { avgPlace: 4.37, top4Rate: 53.1, winRate: 12.8, pickRate: 6.5 },
-        teamCode: '0910021103120413051406150716081700TFT',
-        carousel: ['bow', 'rod', 'tear', 'belt', 'vest'],
-        unlocks: [],
-        traits: [
-          { name: '주시자', count: 4, tier: 'gold' },
-          { name: '저격수', count: 2, tier: 'silver' },
-          { name: '자동기계', count: 4, tier: 'silver' }
-        ],
-        augments: [
-          { name: '자동기계 문장', tier: 'gold' },
-          { name: '초월', tier: 'silver' },
-          { name: '대격변', tier: 'gold' }
-        ],
-        guide: {
-          s2: '아무무·다리우스·제리로 초반을 넘기며 구인수·대천사 재료를 확보합니다.',
-          s3: '3-5 또는 4-1에 7레벨을 찍고 50골드 슬로우 리롤로 코그모·블리츠크랭크 3성작을 노립니다.',
-          s4: '코그모·블리츠크랭크 3성 완성 후 8레벨에 가렌·말자하를 추가해 4주시자 4자동기계를 완성합니다.'
-        },
-        champions: [
-          { name: '코그모', ddKey: 'KogMaw', cost: 3, stars: 3, role: 'carry', traits: ['자동기계', '저격수'], items: ['guinsoo', 'archangel', 'gunblade'] },
-          { name: '블리츠크랭크', ddKey: 'Blitzcrank', cost: 3, stars: 3, role: 'tank', traits: ['자동기계', '주시자'], items: ['warmog', 'gargoyle', 'dclaw'] },
-          { name: '가렌', ddKey: 'Garen', cost: 4, stars: 2, role: 'tank', traits: ['주시자'], items: ['sunfire'] },
-          { name: '말자하', ddKey: 'Malzahar', cost: 5, stars: 1, role: 'sub', traits: ['자동기계'], items: ['morello'] },
-          { name: '아무무', ddKey: 'Amumu', cost: 1, stars: 2, role: 'front', traits: ['자동기계', '주시자'], items: [] },
-          { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, role: 'front', traits: ['주시자'], items: [] },
-          { name: '제리', ddKey: 'Zeri', cost: 2, stars: 2, role: 'sub', traits: ['저격수'], items: [] },
-          { name: '녹턴', ddKey: 'Nocturne', cost: 2, stars: 2, role: 'front', traits: ['자동기계'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '아무무', ddKey: 'Amumu', cost: 1, stars: 2, row: 0, col: 2, items: ['warmog'] },
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '녹턴', ddKey: 'Nocturne', cost: 2, stars: 1, row: 1, col: 5, items: [] },
-            { name: '제리', ddKey: 'Zeri', cost: 2, stars: 2, row: 3, col: 6, items: ['guinsoo'] }
-          ],
-          mid: [
-            { name: '아무무', ddKey: 'Amumu', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '블리츠크랭크', ddKey: 'Blitzcrank', cost: 3, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '녹턴', ddKey: 'Nocturne', cost: 2, stars: 2, row: 1, col: 5, items: [] },
-            { name: '제리', ddKey: 'Zeri', cost: 2, stars: 2, row: 3, col: 0, items: [] },
-            { name: '코그모', ddKey: 'KogMaw', cost: 3, stars: 2, row: 3, col: 6, items: ['guinsoo', 'archangel'] }
-          ],
-          final: [
-            { name: '아무무', ddKey: 'Amumu', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '가렌', ddKey: 'Garen', cost: 4, stars: 2, row: 0, col: 2, items: ['sunfire'] },
-            { name: '블리츠크랭크', ddKey: 'Blitzcrank', cost: 3, stars: 3, row: 0, col: 3, items: ['warmog', 'gargoyle', 'dclaw'] },
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '녹턴', ddKey: 'Nocturne', cost: 2, stars: 2, row: 1, col: 5, items: [] },
-            { name: '제리', ddKey: 'Zeri', cost: 2, stars: 2, row: 3, col: 0, items: [] },
-            { name: '말자하', ddKey: 'Malzahar', cost: 5, stars: 1, row: 3, col: 5, items: ['morello'] },
-            { name: '코그모', ddKey: 'KogMaw', cost: 3, stars: 3, row: 3, col: 6, items: ['guinsoo', 'archangel', 'gunblade'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-10-ambusher-camille-ekko',
-        name: '매복자 카밀·에코 리롤',
-        tier: 'A',
-        playstyle: '리롤',
-        playstyleTag: '6렙 2코 리롤',
-        stats: { avgPlace: 4.41, top4Rate: 52.4, winRate: 12.5, pickRate: 6.1 },
-        teamCode: '1010021103120413051406150716081700TFT',
-        carousel: ['bf', 'glove', 'cloak', 'rod', 'vest'],
-        unlocks: [],
-        traits: [
-          { name: '매복자', count: 5, tier: 'gold' },
-          { name: '집행자', count: 2, tier: 'bronze' },
-          { name: '고물상', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '매복자 문장', tier: 'gold' },
-          { name: '피의 갈증', tier: 'prismatic' },
-          { name: '단결된 의지', tier: 'gold' }
-        ],
-        guide: {
-          s2: '카밀 페어가 초반에 잘 붙으면 진입합니다. 피바라기·거결·정손 등 근접 딜탱 아이템을 우선 제작합니다.',
-          s3: '3-2에 6레벨 50골드 슬로우 리롤로 카밀 3성작을 완성합니다.',
-          s4: '카밀 3성 이후 7~8레벨로 올려 에코·징크스를 추가해 5매복자 치명타 폭발력을 완성합니다.'
-        },
-        champions: [
-          { name: '카밀', ddKey: 'Camille', cost: 2, stars: 3, role: 'carry', traits: ['매복자', '집행자'], items: ['bt', 'titans', 'hoj'] },
-          { name: '에코', ddKey: 'Ekko', cost: 4, stars: 2, role: 'carry', traits: ['매복자', '고물상'], items: ['jg', 'hoj', 'spark'] },
-          { name: '징크스', ddKey: 'Jinx', cost: 5, stars: 1, role: 'sub', traits: ['매복자'], items: ['ie', 'shojin'] },
-          { name: '바이', ddKey: 'Vi', cost: 4, stars: 2, role: 'tank', traits: ['집행자'], items: ['warmog', 'sterak'] },
-          { name: '녹턴', ddKey: 'Nocturne', cost: 2, stars: 2, role: 'front', traits: ['매복자'], items: [] },
-          { name: '가렌', ddKey: 'Garen', cost: 4, stars: 2, role: 'tank', traits: ['주시자'], items: [] },
-          { name: '트런들', ddKey: 'Trundle', cost: 1, stars: 2, role: 'front', traits: ['고물상'], items: [] },
-          { name: '아칼리', ddKey: 'Akali', cost: 2, stars: 2, role: 'front', traits: ['매복자'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '트런들', ddKey: 'Trundle', cost: 1, stars: 2, row: 0, col: 2, items: [] },
-            { name: '카밀', ddKey: 'Camille', cost: 2, stars: 2, row: 0, col: 3, items: ['bt', 'titans'] },
-            { name: '녹턴', ddKey: 'Nocturne', cost: 2, stars: 1, row: 0, col: 4, items: [] },
-            { name: '아칼리', ddKey: 'Akali', cost: 2, stars: 1, row: 1, col: 5, items: [] }
-          ],
-          mid: [
-            { name: '트런들', ddKey: 'Trundle', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '바이', ddKey: 'Vi', cost: 4, stars: 1, row: 0, col: 2, items: ['warmog'] },
-            { name: '카밀', ddKey: 'Camille', cost: 2, stars: 3, row: 0, col: 3, items: ['bt', 'titans', 'hoj'] },
-            { name: '에코', ddKey: 'Ekko', cost: 4, stars: 1, row: 0, col: 4, items: ['jg', 'hoj'] },
-            { name: '녹턴', ddKey: 'Nocturne', cost: 2, stars: 2, row: 0, col: 5, items: [] },
-            { name: '아칼리', ddKey: 'Akali', cost: 2, stars: 2, row: 1, col: 6, items: [] }
-          ],
-          final: [
-            { name: '트런들', ddKey: 'Trundle', cost: 1, stars: 2, row: 0, col: 0, items: [] },
-            { name: '가렌', ddKey: 'Garen', cost: 4, stars: 2, row: 0, col: 1, items: [] },
-            { name: '바이', ddKey: 'Vi', cost: 4, stars: 2, row: 0, col: 2, items: ['warmog', 'sterak'] },
-            { name: '카밀', ddKey: 'Camille', cost: 2, stars: 3, row: 0, col: 3, items: ['bt', 'titans', 'hoj'] },
-            { name: '에코', ddKey: 'Ekko', cost: 4, stars: 2, row: 0, col: 4, items: ['jg', 'hoj', 'spark'] },
-            { name: '녹턴', ddKey: 'Nocturne', cost: 2, stars: 2, row: 0, col: 5, items: [] },
-            { name: '아칼리', ddKey: 'Akali', cost: 2, stars: 2, row: 1, col: 6, items: [] },
-            { name: '징크스', ddKey: 'Jinx', cost: 5, stars: 1, row: 3, col: 6, items: ['ie', 'shojin'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-11-conqueror-mordekaiser',
-        name: '정복자 모데카이저·드레이븐',
-        tier: 'A',
-        playstyle: '패스트 9',
-        playstyleTag: '패스트 9',
-        stats: { avgPlace: 4.42, top4Rate: 52.1, winRate: 15.4, pickRate: 5.8 },
-        teamCode: '1110021103120413051406150716081700TFT',
-        carousel: ['bow', 'rod', 'cloak', 'bf', 'belt'],
-        unlocks: [],
-        traits: [
-          { name: '정복자', count: 6, tier: 'gold' },
-          { name: '감시자', count: 2, tier: 'silver' },
-          { name: '투사', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '정복자 문장', tier: 'gold' },
-          { name: '레벨 업!', tier: 'prismatic' },
-          { name: '돈 잔치', tier: 'gold' }
-        ],
-        guide: {
-          s2: '다리우스·드레이븐·렐·스웨인으로 4정복자를 일찍 켜고 처치 관여 스택을 빠르게 쌓아 보상을 챙깁니다.',
-          s3: '정복자 보상 골드로 남들보다 빠르게 8~9레벨을 찍는 것이 핵심입니다.',
-          s4: '9레벨에 모데카이저 2성과 5코스트 밸류(제이스·럼블)를 투입하면 압도적인 1등 포텐셜이 나옵니다.'
-        },
-        champions: [
-          { name: '모데카이저', ddKey: 'Mordekaiser', cost: 5, stars: 2, role: 'carry', traits: ['정복자'], items: ['nashor', 'bt', 'qss'] },
-          { name: '드레이븐', ddKey: 'Draven', cost: 1, stars: 2, role: 'sub', traits: ['정복자', '투사'], items: ['guinsoo', 'ie'] },
-          { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, role: 'tank', traits: ['정복자'], items: ['warmog', 'gargoyle', 'sunfire'] },
-          { name: '럼블', ddKey: 'Rumble', cost: 5, stars: 1, role: 'front', traits: ['감시자'], items: ['crownguard'] },
-          { name: '바이', ddKey: 'Vi', cost: 4, stars: 2, role: 'front', traits: ['투사'], items: [] },
-          { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, role: 'front', traits: ['정복자', '감시자'], items: [] },
-          { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 2, role: 'front', traits: ['정복자'], items: [] },
-          { name: '제이스', ddKey: 'Jayce', cost: 5, stars: 1, role: 'sub', traits: ['투사'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 2, row: 0, col: 2, items: ['bt'] },
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 3, items: ['warmog'] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 1, row: 0, col: 4, items: [] },
-            { name: '드레이븐', ddKey: 'Draven', cost: 1, stars: 2, row: 3, col: 6, items: ['guinsoo', 'ie'] }
-          ],
-          mid: [
-            { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '바이', ddKey: 'Vi', cost: 4, stars: 1, row: 0, col: 4, items: ['bt'] },
-            { name: '드레이븐', ddKey: 'Draven', cost: 1, stars: 2, row: 3, col: 6, items: ['guinsoo', 'ie'] }
-          ],
-          final: [
-            { name: '다리우스', ddKey: 'Darius', cost: 1, stars: 2, row: 0, col: 0, items: [] },
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 1, items: [] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, row: 0, col: 2, items: ['warmog', 'gargoyle', 'sunfire'] },
-            { name: '모데카이저', ddKey: 'Mordekaiser', cost: 5, stars: 2, row: 0, col: 3, items: ['nashor', 'bt', 'qss'] },
-            { name: '럼블', ddKey: 'Rumble', cost: 5, stars: 1, row: 0, col: 4, items: ['crownguard'] },
-            { name: '바이', ddKey: 'Vi', cost: 4, stars: 2, row: 0, col: 5, items: [] },
-            { name: '제이스', ddKey: 'Jayce', cost: 5, stars: 1, row: 3, col: 5, items: [] },
-            { name: '드레이븐', ddKey: 'Draven', cost: 1, stars: 2, row: 3, col: 6, items: ['guinsoo', 'ie'] }
-          ]
-        }
-      },
+    // TFT 전용 기물 (LoL 일반 champion.json에 없음 -> tft-champion.json & CDragon 최우선)
+    const TFT_EXCLUSIVE_UNITS = new Set(['코부코', '티버', '알룬', '로크', '스미치', '내셔 남작']);
 
-      // ========================== B TIER (4 COMPS) ==========================
-      {
-        id: 'comp-12-artillerist-tristana-urgot',
-        name: '포병대 트리스타나·우르곳 리롤',
-        tier: 'B',
-        playstyle: '리롤',
-        playstyleTag: '6렙 2코 리롤',
-        stats: { avgPlace: 4.52, top4Rate: 50.6, winRate: 11.4, pickRate: 5.2 },
-        teamCode: '1210021103120413051406150716081700TFT',
-        carousel: ['bf', 'bow', 'glove', 'belt', 'cloak'],
-        unlocks: [],
-        traits: [
-          { name: '포병대', count: 4, tier: 'gold' },
-          { name: '감시자', count: 2, tier: 'silver' },
-          { name: '사절', count: 1, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '포병대 문장', tier: 'gold' },
-          { name: '별이 빛나는 밤', tier: 'gold' },
-          { name: '사이버네틱 덩치', tier: 'silver' }
-        ],
-        guide: {
-          s2: '트리스타나를 초반부터 기용해 처치 스택을 쌓는 것이 핵심입니다. 우르곳과 함께 2코 페어를 모읍니다.',
-          s3: '3-2에 6레벨 50골드 슬로우 리롤로 트리스타나·우르곳 3성을 동시에 노립니다.',
-          s4: '3성 완성 후 8레벨로 올려 코르키·일라오이를 추가해 4포병대 화력을 완성합니다.'
-        },
-        champions: [
-          { name: '트리스타나', ddKey: 'Tristana', cost: 2, stars: 3, role: 'carry', traits: ['포병대', '사절'], items: ['guinsoo', 'ie', 'lw'] },
-          { name: '우르곳', ddKey: 'Urgot', cost: 2, stars: 3, role: 'tank', traits: ['포병대'], items: ['bt', 'sterak', 'titans'] },
-          { name: '코르키', ddKey: 'Corki', cost: 4, stars: 2, role: 'sub', traits: ['포병대'], items: ['redbuff'] },
-          { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, role: 'tank', traits: ['감시자'], items: ['warmog', 'gargoyle'] },
-          { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 2, role: 'sub', traits: ['포병대'], items: [] },
-          { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, role: 'front', traits: ['감시자'], items: [] },
-          { name: '레오나', ddKey: 'Leona', cost: 2, stars: 2, role: 'front', traits: ['감시자'], items: [] },
-          { name: '나미', ddKey: 'Nami', cost: 3, stars: 2, role: 'sub', traits: ['사절'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 2, items: ['warmog'] },
-            { name: '우르곳', ddKey: 'Urgot', cost: 2, stars: 2, row: 0, col: 3, items: ['bt'] },
-            { name: '레오나', ddKey: 'Leona', cost: 2, stars: 1, row: 0, col: 4, items: [] },
-            { name: '트리스타나', ddKey: 'Tristana', cost: 2, stars: 2, row: 3, col: 6, items: ['guinsoo', 'ie'] }
-          ],
-          mid: [
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 1, items: [] },
-            { name: '우르곳', ddKey: 'Urgot', cost: 2, stars: 3, row: 0, col: 2, items: ['bt', 'sterak', 'titans'] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 1, row: 0, col: 3, items: ['warmog'] },
-            { name: '레오나', ddKey: 'Leona', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 2, row: 3, col: 0, items: [] },
-            { name: '트리스타나', ddKey: 'Tristana', cost: 2, stars: 3, row: 3, col: 6, items: ['guinsoo', 'ie', 'lw'] }
-          ],
-          final: [
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 1, items: [] },
-            { name: '우르곳', ddKey: 'Urgot', cost: 2, stars: 3, row: 0, col: 2, items: ['bt', 'sterak', 'titans'] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '레오나', ddKey: 'Leona', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '나미', ddKey: 'Nami', cost: 3, stars: 2, row: 3, col: 0, items: [] },
-            { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 2, row: 3, col: 1, items: [] },
-            { name: '코르키', ddKey: 'Corki', cost: 4, stars: 2, row: 3, col: 5, items: ['redbuff'] },
-            { name: '트리스타나', ddKey: 'Tristana', cost: 2, stars: 3, row: 3, col: 6, items: ['guinsoo', 'ie', 'lw'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-13-sorcerer-swain-nami',
-        name: '마법사·검은 장미단 스웨인·나미',
-        tier: 'B',
-        playstyle: '리롤',
-        playstyleTag: '7렙 3코 리롤',
-        stats: { avgPlace: 4.56, top4Rate: 49.8, winRate: 11.1, pickRate: 4.7 },
-        teamCode: '1310021103120413051406150716081700TFT',
-        carousel: ['tear', 'rod', 'belt', 'cloak', 'glove'],
-        unlocks: [],
-        traits: [
-          { name: '마법사', count: 6, tier: 'gold' },
-          { name: '검은 장미단', count: 3, tier: 'silver' },
-          { name: '사절', count: 1, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '마법사 문장', tier: 'gold' },
-          { name: '보석 연꽃', tier: 'prismatic' },
-          { name: '재생의 바람', tier: 'silver' }
-        ],
-        guide: {
-          s2: '자이라·럭스·블라디미르로 4마법사를 켜고 초반 AP 화력으로 연승을 노립니다.',
-          s3: '7레벨에서 스웨인·나미 3성작을 노리며 스웨인에게 탱템, 나미에게 쇼진·모렐로를 몰아줍니다.',
-          s4: '8레벨에 엘리스·르블랑을 추가해 6마법사 + 3검은 장미단을 완성합니다.'
-        },
-        champions: [
-          { name: '나미', ddKey: 'Nami', cost: 3, stars: 3, role: 'carry', traits: ['마법사', '사절'], items: ['shojin', 'jg', 'morello'] },
-          { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 3, role: 'tank', traits: ['마법사'], items: ['warmog', 'spark', 'dclaw'] },
-          { name: '르블랑', ddKey: 'Leblanc', cost: 5, stars: 1, role: 'sub', traits: ['마법사', '검은 장미단'], items: ['rabadon'] },
-          { name: '조이', ddKey: 'Zoe', cost: 4, stars: 2, role: 'sub', traits: ['마법사'], items: [] },
-          { name: '엘리스', ddKey: 'Elise', cost: 4, stars: 2, role: 'front', traits: ['검은 장미단'], items: [] },
-          { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, role: 'front', traits: ['마법사', '검은 장미단'], items: [] },
-          { name: '럭스', ddKey: 'Lux', cost: 1, stars: 2, role: 'sub', traits: ['마법사'], items: [] },
-          { name: '자이라', ddKey: 'Zyra', cost: 1, stars: 2, role: 'sub', traits: ['마법사'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 3, items: ['warmog'] },
-            { name: '럭스', ddKey: 'Lux', cost: 1, stars: 2, row: 3, col: 0, items: [] },
-            { name: '자이라', ddKey: 'Zyra', cost: 1, stars: 2, row: 3, col: 1, items: [] },
-            { name: '나미', ddKey: 'Nami', cost: 3, stars: 1, row: 3, col: 6, items: ['shojin', 'jg'] }
-          ],
-          mid: [
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 2, row: 0, col: 3, items: ['warmog', 'spark'] },
-            { name: '엘리스', ddKey: 'Elise', cost: 4, stars: 1, row: 0, col: 4, items: [] },
-            { name: '럭스', ddKey: 'Lux', cost: 1, stars: 2, row: 3, col: 0, items: [] },
-            { name: '조이', ddKey: 'Zoe', cost: 4, stars: 1, row: 3, col: 5, items: [] },
-            { name: '나미', ddKey: 'Nami', cost: 3, stars: 2, row: 3, col: 6, items: ['shojin', 'jg', 'morello'] }
-          ],
-          final: [
-            { name: '블라디미르', ddKey: 'Vladimir', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '스웨인', ddKey: 'Swain', cost: 3, stars: 3, row: 0, col: 3, items: ['warmog', 'spark', 'dclaw'] },
-            { name: '엘리스', ddKey: 'Elise', cost: 4, stars: 2, row: 0, col: 4, items: [] },
-            { name: '럭스', ddKey: 'Lux', cost: 1, stars: 2, row: 3, col: 0, items: [] },
-            { name: '자이라', ddKey: 'Zyra', cost: 1, stars: 2, row: 3, col: 1, items: [] },
-            { name: '르블랑', ddKey: 'Leblanc', cost: 5, stars: 1, row: 3, col: 4, items: ['rabadon'] },
-            { name: '조이', ddKey: 'Zoe', cost: 4, stars: 2, row: 3, col: 5, items: [] },
-            { name: '나미', ddKey: 'Nami', cost: 3, stars: 3, row: 3, col: 6, items: ['shojin', 'jg', 'morello'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-14-fast9-viktor-jayce-rumble',
-        name: '5코 밸류 빅토르·제이스·럼블',
-        tier: 'B',
-        playstyle: '패스트 9',
-        playstyleTag: '패스트 9',
-        stats: { avgPlace: 4.59, top4Rate: 49.2, winRate: 16.2, pickRate: 4.3 },
-        teamCode: '1410021103120413051406150716081700TFT',
-        carousel: ['bf', 'rod', 'tear', 'belt', 'glove'],
-        unlocks: [],
-        traits: [
-          { name: '감시자', count: 2, tier: 'silver' },
-          { name: '선구자', count: 2, tier: 'bronze' },
-          { name: '포병대', count: 2, tier: 'bronze' }
-        ],
-        augments: [
-          { name: '레벨 업!', tier: 'prismatic' },
-          { name: '돈 잔치', tier: 'gold' },
-          { name: '작은 거인', tier: 'silver' }
-        ],
-        guide: {
-          s2: '경제 증강체를 먹고 연승 빌드업으로 체력을 80 이상 유지하며 9레벨을 바라봅니다.',
-          s3: '8레벨에서 최소한의 리롤로 버틴 뒤 5-1~5-2에 9레벨을 찍고 5코스트 기물로 덱을 갈아엎습니다.',
-          s4: '빅토르·제이스·럼블·말자하 2성이 완성되면 어떤 메타 덱도 이길 수 있는 최고점 덱입니다.'
-        },
-        champions: [
-          { name: '빅토르', ddKey: 'Viktor', cost: 5, stars: 2, role: 'carry', traits: ['마법사'], items: ['shojin', 'rabadon', 'jg'] },
-          { name: '제이스', ddKey: 'Jayce', cost: 5, stars: 2, role: 'carry', traits: ['포병대'], items: ['ie', 'lw', 'bt'] },
-          { name: '럼블', ddKey: 'Rumble', cost: 5, stars: 2, role: 'tank', traits: ['감시자'], items: ['warmog', 'crownguard', 'gargoyle'] },
-          { name: '말자하', ddKey: 'Malzahar', cost: 5, stars: 1, role: 'sub', traits: ['선구자'], items: ['morello'] },
-          { name: '모데카이저', ddKey: 'Mordekaiser', cost: 5, stars: 1, role: 'front', traits: ['정복자'], items: [] },
-          { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, role: 'front', traits: ['감시자'], items: [] },
-          { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 2, role: 'sub', traits: ['선구자'], items: [] },
-          { name: '코르키', ddKey: 'Corki', cost: 4, stars: 2, role: 'sub', traits: ['포병대'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 1, row: 0, col: 3, items: ['warmog'] },
-            { name: '코르키', ddKey: 'Corki', cost: 4, stars: 1, row: 3, col: 6, items: ['ie', 'lw'] },
-            { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 1, row: 3, col: 0, items: ['shojin'] }
-          ],
-          mid: [
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, row: 0, col: 2, items: ['warmog', 'gargoyle'] },
-            { name: '럼블', ddKey: 'Rumble', cost: 5, stars: 1, row: 0, col: 4, items: ['crownguard'] },
-            { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 2, row: 3, col: 0, items: ['shojin'] },
-            { name: '코르키', ddKey: 'Corki', cost: 4, stars: 2, row: 3, col: 5, items: ['ie', 'lw'] },
-            { name: '제이스', ddKey: 'Jayce', cost: 5, stars: 1, row: 3, col: 6, items: [] }
-          ],
-          final: [
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, row: 0, col: 2, items: [] },
-            { name: '럼블', ddKey: 'Rumble', cost: 5, stars: 2, row: 0, col: 3, items: ['warmog', 'crownguard', 'gargoyle'] },
-            { name: '모데카이저', ddKey: 'Mordekaiser', cost: 5, stars: 1, row: 0, col: 4, items: [] },
-            { name: '하이머딩거', ddKey: 'Heimerdinger', cost: 4, stars: 2, row: 3, col: 0, items: [] },
-            { name: '말자하', ddKey: 'Malzahar', cost: 5, stars: 1, row: 3, col: 1, items: ['morello'] },
-            { name: '코르키', ddKey: 'Corki', cost: 4, stars: 2, row: 3, col: 4, items: [] },
-            { name: '제이스', ddKey: 'Jayce', cost: 5, stars: 2, row: 3, col: 5, items: ['ie', 'lw', 'bt'] },
-            { name: '빅토르', ddKey: 'Viktor', cost: 5, stars: 2, row: 3, col: 6, items: ['shojin', 'rabadon', 'jg'] }
-          ]
-        }
-      },
-      {
-        id: 'comp-15-sniper-zeri-ezreal',
-        name: '사격수·감시자 제리·이즈리얼',
-        tier: 'B',
-        playstyle: '리롤',
-        playstyleTag: '6렙 2~3코 리롤',
-        stats: { avgPlace: 4.64, top4Rate: 48.5, winRate: 10.7, pickRate: 4.1 },
-        teamCode: '1510021103120413051406150716081700TFT',
-        carousel: ['bow', 'bf', 'glove', 'belt', 'vest'],
-        unlocks: [],
-        traits: [
-          { name: '저격수', count: 4, tier: 'gold' },
-          { name: '감시자', count: 4, tier: 'silver' }
-        ],
-        augments: [
-          { name: '저격수의 집중', tier: 'prismatic' },
-          { name: '교환의 장', tier: 'gold' },
-          { name: '단결된 의지', tier: 'silver' }
-        ],
-        guide: {
-          s2: '제리와 감시자(아무무·신지드·렐)가 초반에 잘 붙으면 진입합니다. 구인수 2개 또는 구인수+무대를 노립니다.',
-          s3: '3-2에 6레벨 슬로우 리롤로 제리 3성을 완성하고, 7레벨에 이즈리얼 3성까지 봅니다.',
-          s4: '8레벨에 일라오이·케이틀린을 투입해 4감시자 4저격수 정석 진형을 완성합니다.'
-        },
-        champions: [
-          { name: '제리', ddKey: 'Zeri', cost: 2, stars: 3, role: 'carry', traits: ['저격수'], items: ['guinsoo', 'guinsoo', 'ie'] },
-          { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 3, role: 'sub', traits: ['저격수'], items: ['shojin', 'lw'] },
-          { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, role: 'tank', traits: ['감시자'], items: ['warmog', 'gargoyle', 'evenshroud'] },
-          { name: '케이틀린', ddKey: 'Caitlyn', cost: 5, stars: 1, role: 'sub', traits: ['저격수'], items: [] },
-          { name: '코그모', ddKey: 'KogMaw', cost: 3, stars: 2, role: 'sub', traits: ['저격수'], items: [] },
-          { name: '브라움', ddKey: 'Braum', cost: 3, stars: 2, role: 'front', traits: ['감시자'], items: [] },
-          { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, role: 'front', traits: ['감시자'], items: [] },
-          { name: '신지드', ddKey: 'Singed', cost: 1, stars: 2, role: 'front', traits: ['감시자'], items: [] }
-        ],
-        boards: {
-          early: [
-            { name: '신지드', ddKey: 'Singed', cost: 1, stars: 2, row: 0, col: 2, items: ['warmog'] },
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 4, items: [] },
-            { name: '코그모', ddKey: 'KogMaw', cost: 3, stars: 1, row: 3, col: 0, items: [] },
-            { name: '제리', ddKey: 'Zeri', cost: 2, stars: 2, row: 3, col: 6, items: ['guinsoo', 'ie'] }
-          ],
-          mid: [
-            { name: '신지드', ddKey: 'Singed', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '브라움', ddKey: 'Braum', cost: 3, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle'] },
-            { name: '코그모', ddKey: 'KogMaw', cost: 3, stars: 2, row: 3, col: 0, items: [] },
-            { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 2, row: 3, col: 5, items: ['shojin'] },
-            { name: '제리', ddKey: 'Zeri', cost: 2, stars: 3, row: 3, col: 6, items: ['guinsoo', 'guinsoo', 'ie'] }
-          ],
-          final: [
-            { name: '신지드', ddKey: 'Singed', cost: 1, stars: 2, row: 0, col: 1, items: [] },
-            { name: '렐', ddKey: 'Rell', cost: 2, stars: 2, row: 0, col: 2, items: [] },
-            { name: '일라오이', ddKey: 'Illaoi', cost: 4, stars: 2, row: 0, col: 3, items: ['warmog', 'gargoyle', 'evenshroud'] },
-            { name: '브라움', ddKey: 'Braum', cost: 3, stars: 2, row: 0, col: 4, items: [] },
-            { name: '코그모', ddKey: 'KogMaw', cost: 3, stars: 2, row: 3, col: 0, items: [] },
-            { name: '케이틀린', ddKey: 'Caitlyn', cost: 5, stars: 1, row: 3, col: 4, items: [] },
-            { name: '이즈리얼', ddKey: 'Ezreal', cost: 3, stars: 3, row: 3, col: 5, items: ['shojin', 'lw'] },
-            { name: '제리', ddKey: 'Zeri', cost: 2, stars: 3, row: 3, col: 6, items: ['guinsoo', 'guinsoo', 'ie'] }
-          ]
-        }
-      }
-    ];
+    // 시즌 19: 프리즘 투어 26개 덱 빌더 헬퍼
+    function makeBoards(units) {
+      // units: [{ name, cost, stars, role, traits, items, row, col }]
+      const finalBoard = units.map(u => ({
+        name: u.name, cost: u.cost, stars: u.stars, row: u.row, col: u.col,
+        items: u.items || [], isCarry: u.role === 'carry', isTank: u.role === 'tank'
+      }));
+      // 초반(4~5렙): 저코스트 + 핵심 캐리/탱커 임시 배치 4~5기물
+      const lowUnits = [...units].sort((a, b) => a.cost - b.cost);
+      const earlyPick = lowUnits.slice(0, 4);
+      const carryItems = (units.find(u => u.role === 'carry')?.items || []).slice(0, 2);
+      const tankItems = (units.find(u => u.role === 'tank')?.items || []).slice(0, 1);
+      const earlyBoard = earlyPick.map((u, idx) => ({
+        name: u.name, cost: u.cost, stars: u.cost <= 2 ? 2 : 1,
+        row: idx < 2 ? 0 : 3, col: idx < 2 ? (2 + idx * 2) : (idx === 2 ? 1 : 6),
+        items: idx === 0 ? tankItems : (idx === 3 ? carryItems : []),
+        isCarry: idx === 3, isTank: idx === 0
+      }));
+      // 중반(6~7렙): 상위 6기물
+      const midPick = units.slice(0, 6);
+      const midBoard = midPick.map((u, idx) => ({
+        name: u.name, cost: u.cost, stars: u.stars === 3 ? 2 : (u.cost <= 3 ? 2 : 1),
+        row: u.row, col: u.col,
+        items: (u.items || []).slice(0, 2),
+        isCarry: u.role === 'carry', isTank: u.role === 'tank'
+      }));
+      return { early: earlyBoard, mid: midBoard, final: finalBoard };
+    }
+
+    function u(name, cost, stars, role, traits, items, row, col) {
+      return { name, cost, stars, role, traits, items, row, col };
+    }
 
     /**
      * =========================================================================
-     * 3. 상태 관리 & Data Dragon / CommunityDragon 아이템 이미지 로더
+     * 3. 시즌 19: 프리즘 투어 (19.1c) 추천 메타 덱 26종
+     *    - S티어 6 / A티어 8 / B티어 8 / C티어 4
      * =========================================================================
      */
-    const STORAGE_KEY = 'tft_meta_guide_comps_v3';
-    const COST_COLORS = { 1: '#808080', 2: '#11b288', 3: '#207ac7', 4: '#c440da', 5: '#ffb93b' };
+    const RAW_COMPS = [
+      // ======================= S TIER (6 COMPS) =======================
+      {
+        id: 's01-sentinel-jax', name: '경호대 잭스 슬로우 롤', tier: 'S', playstyle: '슬로우 롤', playstyleTag: '6렙 슬로우 롤',
+        stats: { avgPlace: 3.88, top4Rate: 61.2, winRate: 17.4, pickRate: 10.8 },
+        teamCode: '19010102030405060708TFT19', carousel: ['bf', 'cloak', 'vest', 'bow', 'rod'],
+        unlocks: [],
+        traits: [{ name: '경호대', count: 6, tier: 'gold' }, { name: '인디', count: 3, tier: 'silver' }, { name: '재즈', count: 2, tier: 'bronze' }],
+        augments: [{ name: '경호대 문장', tier: 'gold' }, { name: '별이 빛나는 밤', tier: 'gold' }, { name: '피의 갈증', tier: 'prismatic' }],
+        guide: {
+          s2: '릴리아·케넨·잭스로 초반 경호대 시너지를 켜고 피바라기·거결 재료를 우선 확보합니다.',
+          s3: '3-2에 6레벨 50골드 슬로우 롤로 잭스 3성작을 완성합니다. 잭스 3성 직후 연승으로 전환합니다.',
+          s4: '8레벨에 레오나·바이·바드를 투입해 6경호대 + 재즈 밸류를 완성하고 1등을 노립니다.'
+        },
+        champions: [
+          u('잭스', 2, 3, 'carry', ['경호대', '인디'], ['bt', 'titans', 'jg'], 0, 3),
+          u('레오나', 4, 2, 'tank', ['경호대'], ['warmog', 'gargoyle', 'sunfire'], 0, 2),
+          u('크산테', 3, 2, 'tank', ['경호대'], ['spark'], 0, 4),
+          u('나서스', 3, 2, 'front', ['경호대'], [], 0, 1),
+          u('바이', 4, 2, 'front', ['경호대'], ['sterak'], 0, 5),
+          u('릴리아', 1, 2, 'front', ['경호대', '인디'], [], 1, 2),
+          u('케넨', 1, 2, 'front', ['경호대'], [], 1, 4),
+          u('바드', 3, 2, 'sub', ['재즈'], ['shojin', 'morello'], 3, 6)
+        ]
+      },
+      {
+        id: 's02-classic-jhin', name: '클래식 진 패스트 8', tier: 'S', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 3.95, top4Rate: 59.8, winRate: 16.5, pickRate: 9.9 },
+        teamCode: '19020102030405060708TFT19', carousel: ['bf', 'glove', 'bow', 'belt', 'vest'],
+        unlocks: [],
+        traits: [{ name: '클래식', count: 5, tier: 'gold' }, { name: '명사수', count: 2, tier: 'silver' }, { name: '경호대', count: 2, tier: 'bronze' }],
+        augments: [{ name: '클래식 문장', tier: 'gold' }, { name: '망원경', tier: 'prismatic' }, { name: '사이버네틱 이식술', tier: 'silver' }],
+        guide: {
+          s2: '사미라·블라디미르·레나타로 초반 빌드업을 하며 진의 3신기(무대·라위·쇼진)를 먼저 제작합니다.',
+          s3: '3스테이지에 피관리를 하며 8레벨 자금을 모으고 4-2에 8레벨 리롤을 시작합니다.',
+          s4: '진 2성과 쓰레쉬·나서스 앞라인 2성을 완성한 뒤 9레벨에 아펠리오스/5코 밸류를 보강합니다.'
+        },
+        champions: [
+          u('진', 4, 2, 'carry', ['클래식', '명사수'], ['ie', 'lw', 'shojin'], 3, 6),
+          u('쓰레쉬', 4, 2, 'tank', ['클래식', '경호대'], ['warmog', 'gargoyle', 'vow'], 0, 3),
+          u('아펠리오스', 4, 2, 'sub', ['명사수'], ['guinsoo', 'deathblade'], 3, 5),
+          u('나서스', 3, 2, 'tank', ['클래식'], ['sunfire'], 0, 2),
+          u('블라디미르', 2, 2, 'front', ['클래식'], [], 0, 4),
+          u('카타리나', 3, 2, 'front', ['클래식'], [], 1, 5),
+          u('사미라', 2, 2, 'sub', ['클래식'], [], 3, 1),
+          u('레나타 글라스크', 1, 2, 'sub', ['클래식'], ['morello'], 3, 0)
+        ]
+      },
+      {
+        id: 's03-rapidfire-kayle', name: '신속타격대 케일 패스트 8', tier: 'S', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.02, top4Rate: 58.6, winRate: 15.8, pickRate: 9.4 },
+        teamCode: '19030102030405060708TFT19', carousel: ['bow', 'rod', 'bf', 'belt', 'vest'],
+        unlocks: [],
+        traits: [{ name: '신속타격대', count: 4, tier: 'gold' }, { name: '펜타킬', count: 5, tier: 'silver' }, { name: '재즈', count: 2, tier: 'bronze' }],
+        augments: [{ name: '신속타격대 문장', tier: 'gold' }, { name: '공격 속도 집중', tier: 'prismatic' }, { name: '초월', tier: 'silver' }],
+        guide: {
+          s2: '애쉬·올라프·요릭으로 초반 연승을 노리며 구인수·총검 재료를 최우선으로 챙깁니다.',
+          s3: '3스테이지에 5펜타킬 또는 4신속타격대 과도기로 체력을 보존하며 8레벨을 찍습니다.',
+          s4: '4-2에 케일·모데카이저 2성을 완성하고, 9레벨에 카서스·바드로 딜과 유틸을 극대화합니다.'
+        },
+        champions: [
+          u('케일', 4, 2, 'carry', ['신속타격대', '펜타킬'], ['guinsoo', 'guinsoo', 'gunblade'], 3, 6),
+          u('모데카이저', 4, 2, 'tank', ['펜타킬'], ['warmog', 'dclaw', 'bramble'], 0, 3),
+          u('카서스', 4, 2, 'sub', ['펜타킬'], ['shojin', 'jg'], 3, 0),
+          u('요릭', 5, 1, 'tank', ['펜타킬'], ['bt', 'titans'], 0, 2),
+          u('비에고', 3, 2, 'front', ['펜타킬'], [], 0, 4),
+          u('올라프', 1, 2, 'front', ['펜타킬'], [], 0, 5),
+          u('바드', 3, 2, 'sub', ['재즈'], [], 3, 1),
+          u('애쉬', 2, 2, 'sub', ['신속타격대'], [], 3, 5)
+        ]
+      },
+      {
+        id: 's04-rock-vayne', name: '7 락 베인 패스트 8', tier: 'S', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.06, top4Rate: 57.9, winRate: 15.6, pickRate: 8.8 },
+        teamCode: '19040102030405060708TFT19', carousel: ['bow', 'bf', 'glove', 'cloak', 'belt'],
+        unlocks: [{ unit: '로크', condition: '락 시너지 기물 4종 이상 배치 상태에서 스테이지 4 도달 시 상점 해금' }],
+        traits: [{ name: '락', count: 7, tier: 'prismatic' }, { name: '펜타킬', count: 3, tier: 'silver' }, { name: '명사수', count: 2, tier: 'bronze' }],
+        augments: [{ name: '락 문장', tier: 'gold' }, { name: '최후의 저항', tier: 'prismatic' }, { name: '단결된 의지', tier: 'gold' }],
+        guide: {
+          s2: '올라프·카밀·바루스로 초반 3락을 켜고 베인의 구인수·크라켄 재료를 우선 확보합니다.',
+          s3: '4락 상태를 유지하며 스테이지 4 진입 시 로크를 해금하고 8레벨까지 빠르게 달립니다.',
+          s4: '8레벨 리롤로 베인·스웨인·모데카이저 2성을 완성하고 로크를 투입해 7락 시너지를 완성합니다.'
+        },
+        champions: [
+          u('베인', 4, 2, 'carry', ['락', '명사수'], ['guinsoo', 'runaan', 'ie'], 3, 6),
+          u('모데카이저', 4, 2, 'tank', ['락', '펜타킬'], ['warmog', 'gargoyle', 'evenshroud'], 0, 3),
+          u('로크', 5, 1, 'carry', ['락'], ['bt', 'sterak'], 0, 4),
+          u('스웨인', 3, 2, 'tank', ['락'], ['sunfire'], 0, 2),
+          u('파이크', 4, 2, 'front', ['락'], [], 0, 5),
+          u('카밀', 2, 2, 'front', ['락'], [], 0, 1),
+          u('올라프', 1, 2, 'front', ['락', '펜타킬'], [], 1, 2),
+          u('바루스', 3, 2, 'sub', ['락', '명사수'], [], 3, 5)
+        ]
+      },
+      {
+        id: 's05-kda-ahri', name: 'K/DA 아리 패스트 8', tier: 'S', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.10, top4Rate: 57.2, winRate: 15.1, pickRate: 10.2 },
+        teamCode: '19050102030405060708TFT19', carousel: ['tear', 'rod', 'belt', 'vest', 'bf'],
+        unlocks: [],
+        traits: [{ name: 'K/DA', count: 7, tier: 'gold' }, { name: '주문술사', count: 3, tier: 'silver' }, { name: '경호대', count: 2, tier: 'bronze' }],
+        augments: [{ name: 'K/DA 문장', tier: 'gold' }, { name: '보석 연꽃', tier: 'prismatic' }, { name: '마력 집중', tier: 'gold' }],
+        guide: {
+          s2: '릴리아·이블린·카이사·니코로 3~5 K/DA를 켜고 빛나는 칸에 기물을 배치해 초반 연승을 노립니다.',
+          s3: '블루·내셔·보건을 세라핀이나 이블린에게 임시 장착해 8레벨까지 피관리를 합니다.',
+          s4: '4-2에 8레벨 리롤로 아리·아칼리·레오나 2성을 찍고 K/DA 스포트라이트 칸에 아리를 배치합니다.'
+        },
+        champions: [
+          u('아리', 4, 2, 'carry', ['K/DA', '주문술사'], ['blue', 'nashor', 'jg'], 3, 6),
+          u('아칼리', 4, 2, 'sub', ['K/DA'], ['bt', 'hoj', 'ie'], 0, 5),
+          u('레오나', 4, 2, 'tank', ['경호대'], ['warmog', 'gargoyle', 'spark'], 0, 3),
+          u('니코', 3, 2, 'tank', ['K/DA'], ['sunfire'], 0, 2),
+          u('그라가스', 2, 2, 'front', ['주문술사'], [], 0, 4),
+          u('이블린', 1, 2, 'front', ['K/DA'], [], 0, 1),
+          u('릴리아', 1, 2, 'front', ['K/DA', '경호대'], [], 1, 3),
+          u('카이사', 2, 2, 'sub', ['K/DA'], [], 3, 0)
+        ]
+      },
+      {
+        id: 's06-rnb-aurora', name: 'R&B 오로라 패스트 8', tier: 'S', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.12, top4Rate: 56.9, winRate: 16.2, pickRate: 9.1 },
+        teamCode: '19060102030405060708TFT19', carousel: ['tear', 'rod', 'belt', 'cloak', 'bf'],
+        unlocks: [{ unit: '티버', condition: '애니 2성 이상 및 R&B 4시너지 활성화 시 자동 소환/해금' }],
+        traits: [{ name: 'R&B', count: 5, tier: 'gold' }, { name: '주문술사', count: 3, tier: 'silver' }, { name: '신동', count: 2, tier: 'bronze' }],
+        augments: [{ name: 'R&B 문장', tier: 'gold' }, { name: '마나 순환', tier: 'gold' }, { name: '레벨 업!', tier: 'prismatic' }],
+        guide: {
+          s2: '애니·렐·쉬바나로 초반을 버티며 쇼진·보건·모렐로 등 AP 핵심 아이템을 먼저 제작합니다.',
+          s3: '3스테이지에 티버 해금 조건을 맞춰 앞라인을 단단히 세우고 8레벨 자금을 모읍니다.',
+          s4: '4-2에 오로라·멜·그웬을 찾아 5 R&B를 완성하고 오로라의 광역 폭발력으로 한타를 정리합니다.'
+        },
+        champions: [
+          u('오로라', 4, 2, 'carry', ['R&B', '주문술사'], ['shojin', 'jg', 'rabadon'], 3, 6),
+          u('멜', 5, 1, 'sub', ['R&B'], ['blue', 'morello'], 3, 5),
+          u('티버', 4, 2, 'tank', ['R&B'], ['warmog', 'gargoyle', 'spark'], 0, 3),
+          u('렐', 3, 2, 'tank', ['R&B'], ['vow'], 0, 2),
+          u('쉬바나', 3, 2, 'front', ['R&B'], [], 0, 4),
+          u('그웬', 4, 2, 'front', ['R&B'], ['bt', 'hoj'], 0, 5),
+          u('애니', 2, 2, 'sub', ['주문술사'], [], 3, 0),
+          u('징크스', 4, 2, 'sub', ['신동'], [], 3, 1)
+        ]
+      },
+
+      // ======================= A TIER (8 COMPS) =======================
+      {
+        id: 'a07-hyperpop-kobuko', name: '하이퍼팝 코부코 리롤', tier: 'A', playstyle: '리롤', playstyleTag: '5~6렙 리롤',
+        stats: { avgPlace: 4.18, top4Rate: 56.1, winRate: 14.3, pickRate: 8.2 },
+        teamCode: '19070102030405060708TFT19', carousel: ['belt', 'tear', 'rod', 'vest', 'bow'],
+        unlocks: [{ unit: '코부코', condition: '하이퍼팝 시너지 활성화 후 2-5 상점부터 등장' }],
+        traits: [{ name: '하이퍼팝', count: 4, tier: 'gold' }, { name: '경호대', count: 3, tier: 'silver' }, { name: '주문술사', count: 2, tier: 'bronze' }],
+        augments: [{ name: '하이퍼팝 문장', tier: 'gold' }, { name: '교환의 장', tier: 'gold' }, { name: '거대한 힘', tier: 'silver' }],
+        guide: {
+          s2: '코부코·트리스타나·릴리아·케넨을 모으며 5레벨까지 이자를 쌓고 3성작 준비를 합니다.',
+          s3: '5~6레벨에서 코부코·트리스타나·직스·룰루 3성작을 노리며 하이퍼팝 마나/공속 버프를 극대화합니다.',
+          s4: '코부코 3성에 탱템 3신기를 완성하면 앞라인이 무너지지 않으며 직스·룰루가 후열을 초토화합니다.'
+        },
+        champions: [
+          u('코부코', 2, 3, 'tank', ['하이퍼팝', '경호대'], ['warmog', 'dclaw', 'redemption'], 0, 3),
+          u('직스', 3, 3, 'carry', ['하이퍼팝', '주문술사'], ['shojin', 'jg', 'shiv'], 3, 6),
+          u('룰루', 3, 3, 'sub', ['하이퍼팝'], ['blue', 'morello'], 3, 5),
+          u('트리스타나', 2, 3, 'sub', ['하이퍼팝'], ['guinsoo', 'ie'], 3, 0),
+          u('티모', 2, 2, 'sub', ['하이퍼팝'], [], 3, 1),
+          u('잭스', 2, 2, 'front', ['경호대'], [], 0, 2),
+          u('릴리아', 1, 2, 'front', ['경호대'], [], 0, 4),
+          u('케넨', 1, 2, 'front', ['경호대'], [], 0, 1)
+        ]
+      },
+      {
+        id: 'a08-illbeats-draven', name: '일류 비트 드레이븐 슬로우 롤', tier: 'A', playstyle: '슬로우 롤', playstyleTag: '7렙 슬로우 롤',
+        stats: { avgPlace: 4.22, top4Rate: 55.4, winRate: 13.9, pickRate: 7.6 },
+        teamCode: '19080102030405060708TFT19', carousel: ['bf', 'bow', 'glove', 'belt', 'vest'],
+        unlocks: [],
+        traits: [{ name: '일류 비트', count: 4, tier: 'gold' }, { name: '난동꾼', count: 4, tier: 'silver' }, { name: '명사수', count: 2, tier: 'bronze' }],
+        augments: [{ name: '일류 비트 문장', tier: 'gold' }, { name: '별이 빛나는 밤', tier: 'gold' }, { name: '사이버네틱 덩치', tier: 'silver' }],
+        guide: {
+          s2: '나르·타릭·유미로 초반을 넘기며 드레이븐의 구인수·무대·라위 재료를 우선 확보합니다.',
+          s3: '3-5~4-1에 7레벨을 찍고 50골드 슬로우 롤로 드레이븐·브라움 3성작을 완성합니다.',
+          s4: '8레벨에 일라오이·자크를 투입해 단단한 촉수/난동꾼 앞라인으로 드레이븐의 프리딜 구도를 만듭니다.'
+        },
+        champions: [
+          u('드레이븐', 3, 3, 'carry', ['일류 비트', '명사수'], ['guinsoo', 'ie', 'lw'], 3, 6),
+          u('브라움', 3, 3, 'tank', ['일류 비트', '난동꾼'], ['warmog', 'gargoyle', 'bramble'], 0, 3),
+          u('일라오이', 5, 1, 'tank', ['일류 비트', '난동꾼'], ['sunfire'], 0, 2),
+          u('자크', 4, 2, 'front', ['난동꾼'], [], 0, 4),
+          u('타릭', 2, 2, 'front', ['난동꾼'], [], 0, 1),
+          u('나르', 2, 2, 'front', ['일류 비트'], [], 0, 5),
+          u('유미', 2, 2, 'sub', ['일류 비트'], ['shojin'], 3, 5),
+          u('베인', 4, 2, 'sub', ['명사수'], [], 3, 0)
+        ]
+      },
+      {
+        id: 'a09-pentakill-morde', name: '7 펜타킬 모데카이저 패스트 8', tier: 'A', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.25, top4Rate: 54.9, winRate: 14.4, pickRate: 7.8 },
+        teamCode: '19090102030405060708TFT19', carousel: ['rod', 'bow', 'belt', 'cloak', 'bf'],
+        unlocks: [],
+        traits: [{ name: '펜타킬', count: 7, tier: 'gold' }, { name: '락', count: 3, tier: 'silver' }, { name: '학살자', count: 2, tier: 'bronze' }],
+        augments: [{ name: '펜타킬 문장', tier: 'gold' }, { name: '피의 갈증', tier: 'prismatic' }, { name: '재생의 바람', tier: 'silver' }],
+        guide: {
+          s2: '올라프·나르·케일로 초반 3펜타킬을 켜고 모데카이저의 내셔·피바·수은 재료를 모읍니다.',
+          s3: '3스테이지에 5펜타킬을 맞추고 체력을 유지하며 8레벨 리롤 타이밍을 잡습니다.',
+          s4: '4-2에 모데카이저·카서스 2성을 완성하고 요릭을 찾아 7펜타킬 피해 감소+피해 증폭을 완성합니다.'
+        },
+        champions: [
+          u('모데카이저', 4, 2, 'carry', ['펜타킬', '락'], ['nashor', 'bt', 'qss'], 0, 3),
+          u('요릭', 5, 1, 'tank', ['펜타킬'], ['warmog', 'titans', 'sterak'], 0, 2),
+          u('카서스', 4, 2, 'sub', ['펜타킬'], ['shojin', 'jg', 'rabadon'], 3, 6),
+          u('비에고', 3, 2, 'front', ['펜타킬', '학살자'], [], 0, 4),
+          u('파이크', 4, 2, 'front', ['락', '학살자'], [], 0, 5),
+          u('올라프', 1, 2, 'front', ['펜타킬', '락'], [], 0, 1),
+          u('나르', 2, 2, 'front', ['펜타킬'], [], 1, 2),
+          u('케일', 4, 2, 'sub', ['펜타킬'], [], 3, 0)
+        ]
+      },
+      {
+        id: 'a10-edgelord-viego', name: '학살자 비에고 리롤', tier: 'A', playstyle: '리롤', playstyleTag: '7렙 3코 리롤',
+        stats: { avgPlace: 4.29, top4Rate: 54.2, winRate: 13.8, pickRate: 6.9 },
+        teamCode: '19100102030405060708TFT19', carousel: ['bf', 'cloak', 'vest', 'bow', 'glove'],
+        unlocks: [],
+        traits: [{ name: '학살자', count: 5, tier: 'gold' }, { name: '펜타킬', count: 3, tier: 'silver' }],
+        augments: [{ name: '학살자 문장', tier: 'gold' }, { name: '단결된 의지', tier: 'gold' }, { name: '피의 갈증', tier: 'prismatic' }],
+        guide: {
+          s2: '야스오·카밀·카타리나로 초반 3학살자를 켜고 비에고의 피바라기·거결·밤끝을 우선 제작합니다.',
+          s3: '7레벨에서 50골드 슬로우 리롤로 비에고 3성작을 노리며 요네·카타리나도 함께 모읍니다.',
+          s4: '비에고 3성 완성 후 8레벨에 모데카이저·요릭을 추가해 5학살자 3펜타킬로 적 후열을 순삭합니다.'
+        },
+        champions: [
+          u('비에고', 3, 3, 'carry', ['학살자', '펜타킬'], ['bt', 'titans', 'eon'], 0, 3),
+          u('요네', 3, 2, 'sub', ['학살자'], ['hoj', 'sterak'], 0, 4),
+          u('케인', 4, 2, 'sub', ['학살자'], ['ie', 'bt'], 0, 5),
+          u('모데카이저', 4, 2, 'tank', ['펜타킬'], ['warmog', 'gargoyle'], 0, 2),
+          u('요릭', 5, 1, 'tank', ['펜타킬'], ['sunfire'], 0, 1),
+          u('야스오', 1, 2, 'front', ['학살자'], [], 1, 2),
+          u('카타리나', 3, 2, 'front', ['학살자'], [], 1, 4),
+          u('카밀', 2, 2, 'front', ['학살자'], [], 0, 6)
+        ]
+      },
+      {
+        id: 'a11-beachpop-ashe', name: '비치 팝 난동꾼 애쉬 리롤', tier: 'A', playstyle: '리롤', playstyleTag: '6렙 2코 리롤',
+        stats: { avgPlace: 4.32, top4Rate: 53.7, winRate: 13.2, pickRate: 6.4 },
+        teamCode: '19110102030405060708TFT19', carousel: ['bow', 'bf', 'belt', 'vest', 'cloak'],
+        unlocks: [],
+        traits: [{ name: '비치 팝', count: 5, tier: 'gold' }, { name: '난동꾼', count: 4, tier: 'silver' }],
+        augments: [{ name: '비치 팝 문장', tier: 'gold' }, { name: '별이 빛나는 밤', tier: 'gold' }, { name: '초월', tier: 'silver' }],
+        guide: {
+          s2: '애쉬·타릭 페어가 초반에 잘 붙으면 진입합니다. 구인수·라위·워모그 재료를 최우선으로 집습니다.',
+          s3: '3-2에 6레벨 50골드 슬로우 리롤로 애쉬·타릭 3성작을 동시에 완성합니다.',
+          s4: '7~8레벨에 자크·그레이브즈·요릭을 추가해 4난동꾼 앞라인과 5비치 팝 공속 시너지를 완성합니다.'
+        },
+        champions: [
+          u('애쉬', 2, 3, 'carry', ['비치 팝'], ['guinsoo', 'ie', 'lw'], 3, 6),
+          u('타릭', 2, 3, 'tank', ['비치 팝', '난동꾼'], ['warmog', 'gargoyle', 'dclaw'], 0, 3),
+          u('자크', 4, 2, 'tank', ['비치 팝', '난동꾼'], ['sunfire'], 0, 2),
+          u('요릭', 5, 1, 'front', ['난동꾼'], [], 0, 4),
+          u('레넥톤', 1, 2, 'front', ['난동꾼'], [], 0, 1),
+          u('그레이브즈', 4, 2, 'sub', ['비치 팝'], ['bt'], 1, 5),
+          u('신드라', 3, 2, 'sub', ['비치 팝'], ['shojin'], 3, 0),
+          u('탈리야', 2, 2, 'sub', ['비치 팝'], [], 3, 5)
+        ]
+      },
+      {
+        id: 'a12-truedamage-qiyana', name: 'True Damage 키아나 리롤', tier: 'A', playstyle: '리롤', playstyleTag: '6렙 2코 리롤',
+        stats: { avgPlace: 4.35, top4Rate: 53.3, winRate: 13.5, pickRate: 6.7 },
+        teamCode: '19120102030405060708TFT19', carousel: ['bf', 'glove', 'cloak', 'vest', 'rod'],
+        unlocks: [],
+        traits: [{ name: 'True Damage', count: 6, tier: 'gold' }, { name: 'R&B', count: 2, tier: 'bronze' }, { name: '경호대', count: 2, tier: 'bronze' }],
+        augments: [{ name: 'True Damage 문장', tier: 'gold' }, { name: '블링 블링', tier: 'prismatic' }, { name: '교환의 장', tier: 'gold' }],
+        guide: {
+          s2: '케넨·야스오·키아나로 초반 3 True Damage를 켜고 블링 보너스용 아이템을 키아나에게 몰아줍니다.',
+          s3: '6레벨 리롤로 키아나·케넨 3성을 찍고, 7레벨에 에코 3성까지 바라봅니다.',
+          s4: '8레벨에 아칼리·오로라·렐을 투입해 6 True Damage 고정 피해 폭발력을 완성합니다.'
+        },
+        champions: [
+          u('키아나', 2, 3, 'carry', ['True Damage'], ['bt', 'ie', 'eon'], 0, 3),
+          u('에코', 3, 3, 'tank', ['True Damage'], ['warmog', 'crownguard', 'spark'], 0, 2),
+          u('케넨', 1, 3, 'tank', ['True Damage', '경호대'], ['sunfire'], 0, 4),
+          u('아칼리', 4, 2, 'sub', ['True Damage'], ['hoj'], 0, 5),
+          u('야스오', 1, 2, 'front', ['True Damage'], [], 0, 1),
+          u('렐', 3, 2, 'front', ['경호대', 'R&B'], [], 1, 3),
+          u('세나', 4, 2, 'sub', ['True Damage'], ['shojin'], 3, 0),
+          u('오로라', 4, 2, 'sub', ['R&B'], [], 3, 6)
+        ]
+      },
+      {
+        id: 'a13-heartsteel-aphelios', name: 'Heartsteel 아펠리오스 패스트 8', tier: 'A', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.36, top4Rate: 53.0, winRate: 15.0, pickRate: 7.5 },
+        teamCode: '19130102030405060708TFT19', carousel: ['bf', 'bow', 'glove', 'belt', 'vest'],
+        unlocks: [{ unit: '알룬', condition: 'Heartsteel 보상 1회 이상 수령 시 상점 해금' }],
+        traits: [{ name: 'Heartsteel', count: 5, tier: 'gold' }, { name: '명사수', count: 2, tier: 'silver' }, { name: '학살자', count: 2, tier: 'bronze' }],
+        augments: [{ name: 'Heartsteel 문장', tier: 'gold' }, { name: '돈 잔치', tier: 'gold' }, { name: '레벨 업!', tier: 'prismatic' }],
+        guide: {
+          s2: '크산테·세트·아펠리오스·요네로 3~5 Heartsteel을 빠르게 켜고 하트 스택으로 추가 골드와 아이템을 챙깁니다.',
+          s3: '첫 보상 수령 후 알룬을 해금하고 8레벨까지 빠르게 레벨업해 4코스트 2성으로 전환합니다.',
+          s4: '아펠리오스·이즈리얼 쌍포 캐리와 레오나·세트·크산테 튼튼한 앞라인으로 후반을 제압합니다.'
+        },
+        champions: [
+          u('아펠리오스', 4, 2, 'carry', ['Heartsteel', '명사수'], ['guinsoo', 'ie', 'lw'], 3, 6),
+          u('이즈리얼', 4, 2, 'sub', ['Heartsteel', '명사수'], ['blue', 'redbuff'], 3, 5),
+          u('크산테', 3, 2, 'tank', ['Heartsteel'], ['warmog', 'gargoyle', 'dclaw'], 0, 3),
+          u('레오나', 4, 2, 'tank', ['경호대'], ['sunfire'], 0, 2),
+          u('세트', 3, 2, 'front', ['Heartsteel'], [], 0, 4),
+          u('요네', 3, 2, 'front', ['Heartsteel', '학살자'], [], 0, 5),
+          u('케인', 4, 2, 'front', ['Heartsteel', '학살자'], ['bt'], 0, 1),
+          u('알룬', 4, 2, 'sub', ['Heartsteel'], ['morello'], 3, 0)
+        ]
+      },
+      {
+        id: 'a14-vintage-xayah', name: '고풍 자야 패스트 8', tier: 'A', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.39, top4Rate: 52.6, winRate: 13.4, pickRate: 6.2 },
+        teamCode: '19140102030405060708TFT19', carousel: ['bf', 'bow', 'glove', 'belt', 'vest'],
+        unlocks: [],
+        traits: [{ name: '고풍', count: 5, tier: 'gold' }, { name: '명사수', count: 2, tier: 'silver' }, { name: '난동꾼', count: 2, tier: 'bronze' }],
+        augments: [{ name: '고풍 문장', tier: 'gold' }, { name: '보석 연꽃', tier: 'prismatic' }, { name: '단결된 의지', tier: 'gold' }],
+        guide: {
+          s2: '잔나·타릭·루시안으로 초반을 넘기며 자야의 무대·라위·쇼진 아이템을 미리 조합합니다.',
+          s3: '3스테이지에 오공·리 신으로 앞라인을 보강하며 8레벨 자금을 모읍니다.',
+          s4: '4-2에 8레벨 리롤로 자야·오공·자크 2성을 찍고 잔나의 보호막과 함께 깃털 폭딜로 한타를 승리합니다.'
+        },
+        champions: [
+          u('자야', 4, 2, 'carry', ['고풍', '명사수'], ['ie', 'lw', 'shojin'], 3, 6),
+          u('오공', 4, 2, 'tank', ['고풍'], ['warmog', 'gargoyle', 'bt'], 0, 3),
+          u('자크', 4, 2, 'tank', ['난동꾼'], ['sunfire'], 0, 2),
+          u('리 신', 4, 2, 'front', ['고풍'], ['titans'], 0, 4),
+          u('타릭', 2, 2, 'front', ['난동꾼'], [], 0, 1),
+          u('잔나', 2, 2, 'sub', ['고풍'], ['shojin'], 3, 1),
+          u('징크스', 4, 2, 'sub', ['고풍'], [], 3, 5),
+          u('루시안', 5, 1, 'sub', ['명사수'], ['redbuff'], 3, 0)
+        ]
+      },
+
+      // ======================= B TIER (8 COMPS) =======================
+      {
+        id: 'b15-truedamage-senna', name: 'True Damage 세나 패스트 8', tier: 'B', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.44, top4Rate: 51.8, winRate: 12.6, pickRate: 5.9 },
+        teamCode: '19150102030405060708TFT19', carousel: ['bf', 'tear', 'bow', 'glove', 'belt'],
+        unlocks: [],
+        traits: [{ name: 'True Damage', count: 6, tier: 'gold' }, { name: '무법자', count: 2, tier: 'silver' }, { name: '경호대', count: 2, tier: 'bronze' }],
+        augments: [{ name: 'True Damage 문장', tier: 'gold' }, { name: '망원경', tier: 'prismatic' }, { name: '사이버네틱 이식술', tier: 'silver' }],
+        guide: {
+          s2: '케넨·야스오·키아나로 초반 3 True Damage를 유지하며 세나의 쇼진·무대·라위를 준비합니다.',
+          s3: '3스테이지에 에코·레오나로 앞라인을 보강하고 8레벨까지 빠르게 레벨업합니다.',
+          s4: '4-2에 세나·아칼리·그레이브즈 2성을 완성해 후열 관통 딜과 아칼리 암살로 한타를 정리합니다.'
+        },
+        champions: [
+          u('세나', 4, 2, 'carry', ['True Damage', '무법자'], ['shojin', 'ie', 'lw'], 3, 6),
+          u('아칼리', 4, 2, 'sub', ['True Damage'], ['bt', 'hoj'], 0, 5),
+          u('레오나', 4, 2, 'tank', ['경호대'], ['warmog', 'gargoyle', 'evenshroud'], 0, 3),
+          u('에코', 3, 2, 'tank', ['True Damage'], ['sunfire'], 0, 2),
+          u('키아나', 2, 2, 'front', ['True Damage'], [], 0, 4),
+          u('케넨', 1, 2, 'front', ['True Damage', '경호대'], [], 0, 1),
+          u('야스오', 1, 2, 'front', ['True Damage'], [], 1, 2),
+          u('그레이브즈', 4, 2, 'sub', ['무법자'], [], 3, 5)
+        ]
+      },
+      {
+        id: 'b16-rnb-mel-value', name: 'R&B 멜 밸류 패스트 8', tier: 'B', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.46, top4Rate: 51.5, winRate: 13.9, pickRate: 5.5 },
+        teamCode: '19160102030405060708TFT19', carousel: ['tear', 'rod', 'belt', 'vest', 'cloak'],
+        unlocks: [],
+        traits: [{ name: 'R&B', count: 4, tier: 'gold' }, { name: '경호대', count: 2, tier: 'silver' }, { name: '주문술사', count: 2, tier: 'bronze' }],
+        augments: [{ name: 'R&B 문장', tier: 'gold' }, { name: '마력 집중', tier: 'prismatic' }, { name: '재생의 바람', tier: 'silver' }],
+        guide: {
+          s2: '블라디미르·잔나·렐로 초반 연승을 노리며 블루·모렐로·대천사 재료를 우선 확보합니다.',
+          s3: '8레벨에서 아리·오로라·쓰레쉬·레오나로 4코스트 기반을 다진 뒤 멜을 찾습니다.',
+          s4: '멜 2성이 완성되면 압도적인 스킬 회전력과 보호막으로 후반 밸류 싸움에서 우위를 점합니다.'
+        },
+        champions: [
+          u('멜', 5, 2, 'carry', ['R&B'], ['blue', 'rabadon', 'morello'], 3, 6),
+          u('오로라', 4, 2, 'sub', ['R&B', '주문술사'], ['shojin', 'jg'], 3, 5),
+          u('쓰레쉬', 4, 2, 'tank', ['경호대'], ['warmog', 'gargoyle', 'spark'], 0, 3),
+          u('레오나', 4, 2, 'tank', ['경호대'], ['sunfire'], 0, 2),
+          u('렐', 3, 2, 'front', ['R&B'], [], 0, 4),
+          u('블라디미르', 2, 2, 'front', ['R&B'], [], 0, 1),
+          u('아리', 4, 2, 'sub', ['주문술사'], [], 3, 0),
+          u('잔나', 2, 2, 'sub', ['R&B'], [], 3, 1)
+        ]
+      },
+      {
+        id: 'b17-ionic-gwen', name: '7 이온 충격기 그웬 패스트 8', tier: 'B', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.49, top4Rate: 51.0, winRate: 12.8, pickRate: 5.1 },
+        teamCode: '19170102030405060708TFT19', carousel: ['rod', 'cloak', 'glove', 'bf', 'belt'],
+        unlocks: [{ unit: '티버', condition: '애니 2성 이상 및 R&B/이온 시너지 활성화 시 소환' }],
+        traits: [{ name: '이온 충격기', count: 7, tier: 'prismatic' }, { name: 'R&B', count: 3, tier: 'silver' }],
+        augments: [{ name: '이온 충격기 문장', tier: 'gold' }, { name: '보석 연꽃', tier: 'prismatic' }, { name: '피의 갈증', tier: 'gold' }],
+        guide: {
+          s2: '럭스·애니·쉬바나로 초반을 넘기며 그웬의 피바라기·보건·이온 충격기 재료를 우선 확보합니다.',
+          s3: '3스테이지에 5이온 충격기를 켜고 8레벨까지 빠르게 레벨업합니다.',
+          s4: '4-2에 그웬·오로라·브라이어 2성을 완성하고 티버를 앞라인에 세워 마법 저항력 파쇄 폭딜을 넣습니다.'
+        },
+        champions: [
+          u('그웬', 4, 2, 'carry', ['이온 충격기', 'R&B'], ['bt', 'jg', 'spark'], 0, 4),
+          u('티버', 4, 2, 'tank', ['이온 충격기', 'R&B'], ['warmog', 'gargoyle', 'dclaw'], 0, 3),
+          u('브라이어', 4, 2, 'front', ['이온 충격기'], ['sterak', 'titans'], 0, 2),
+          u('쉬바나', 3, 2, 'front', ['이온 충격기', 'R&B'], [], 0, 5),
+          u('오로라', 4, 2, 'sub', ['이온 충격기', 'R&B'], ['shojin', 'morello'], 3, 6),
+          u('징크스', 4, 2, 'sub', ['이온 충격기'], [], 3, 5),
+          u('애니', 2, 2, 'sub', ['이온 충격기'], [], 3, 0),
+          u('럭스', 2, 2, 'sub', ['이온 충격기'], [], 3, 1)
+        ]
+      },
+      {
+        id: 'b18-jazz-jinx', name: '4 재즈 징크스 패스트 8', tier: 'B', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.51, top4Rate: 50.6, winRate: 12.4, pickRate: 5.3 },
+        teamCode: '19180102030405060708TFT19', carousel: ['bf', 'bow', 'tear', 'belt', 'vest'],
+        unlocks: [
+          { unit: '스미치', condition: '재즈 2시너지 이상 활성화 상태에서 스테이지 3-5 이후 등장' },
+          { unit: '티버', condition: '애니 2성 배치 시 앞라인 소환' }
+        ],
+        traits: [{ name: '재즈', count: 4, tier: 'gold' }, { name: '주문술사', count: 2, tier: 'bronze' }, { name: '명사수', count: 2, tier: 'bronze' }],
+        augments: [{ name: '재즈 문장', tier: 'gold' }, { name: '다재다능', tier: 'prismatic' }, { name: '단결된 의지', tier: 'gold' }],
+        guide: {
+          s2: '바드·럭스·애니로 다양한 소규모 시너지를 켜서 재즈 보너스 체력/피해 증폭을 극대화합니다.',
+          s3: '3스테이지에 갈리오·스미치를 추가하며 8레벨 자금을 모읍니다.',
+          s4: '8레벨에 징크스·루시안 2성을 완성하고 4재즈 시너지로 전체 팀 스탯을 대폭 끌어올립니다.'
+        },
+        champions: [
+          u('징크스', 4, 2, 'carry', ['재즈', '명사수'], ['guinsoo', 'ie', 'lw'], 3, 6),
+          u('갈리오', 4, 2, 'tank', ['재즈'], ['warmog', 'gargoyle', 'sunfire'], 0, 3),
+          u('티버', 4, 2, 'tank', ['재즈'], ['dclaw'], 0, 2),
+          u('스미치', 3, 2, 'front', ['재즈'], ['bt'], 0, 4),
+          u('루시안', 5, 1, 'sub', ['재즈', '명사수'], ['shojin', 'redbuff'], 3, 5),
+          u('바드', 3, 2, 'sub', ['재즈'], [], 3, 0),
+          u('럭스', 2, 2, 'sub', ['주문술사'], [], 3, 1),
+          u('애니', 2, 2, 'sub', ['주문술사'], [], 3, 2)
+        ]
+      },
+      {
+        id: 'b19-outlaw-graves', name: '4 무법자 그레이브즈 패스트 8', tier: 'B', playstyle: '패스트 8', playstyleTag: '패스트 8',
+        stats: { avgPlace: 4.54, top4Rate: 50.1, winRate: 12.1, pickRate: 4.8 },
+        teamCode: '19190102030405060708TFT19', carousel: ['bf', 'cloak', 'glove', 'belt', 'vest'],
+        unlocks: [],
+        traits: [{ name: '무법자', count: 4, tier: 'gold' }, { name: '비치 팝', count: 3, tier: 'silver' }, { name: 'True Damage', count: 2, tier: 'bronze' }],
+        augments: [{ name: '무법자 문장', tier: 'gold' }, { name: '피의 갈증', tier: 'prismatic' }, { name: '사이버네틱 덩치', tier: 'silver' }],
+        guide: {
+          s2: '애쉬·타릭·탈리야로 초반 비치 팝 빌드업을 하며 그레이브즈의 피바·거결·스테락을 준비합니다.',
+          s3: '3스테이지에 자크·키아나를 붙여 8레벨까지 안정적으로 넘어갑니다.',
+          s4: '4-2에 그레이브즈·자크·아칼리·오로라 2성을 찍고 그레이브즈의 산탄 폭딜로 앞라인을 녹입니다.'
+        },
+        champions: [
+          u('그레이브즈', 4, 2, 'carry', ['무법자', '비치 팝'], ['bt', 'titans', 'sterak'], 0, 4),
+          u('자크', 4, 2, 'tank', ['비치 팝'], ['warmog', 'gargoyle', 'evenshroud'], 0, 3),
+          u('타릭', 2, 2, 'tank', ['비치 팝'], ['sunfire'], 0, 2),
+          u('아칼리', 4, 2, 'sub', ['True Damage'], ['hoj'], 0, 5),
+          u('키아나', 2, 2, 'front', ['True Damage'], [], 0, 1),
+          u('오로라', 4, 2, 'sub', ['무법자'], ['shojin', 'morello'], 3, 6),
+          u('애쉬', 2, 2, 'sub', ['비치 팝'], [], 3, 0),
+          u('탈리야', 2, 2, 'sub', ['비치 팝'], [], 3, 5)
+        ]
+      },
+      {
+        id: 'b20-prodigy-malzahar', name: '신동 말자하 6난동꾼 리롤', tier: 'B', playstyle: '리롤', playstyleTag: '7렙 3코 리롤',
+        stats: { avgPlace: 4.56, top4Rate: 49.7, winRate: 11.9, pickRate: 4.6 },
+        teamCode: '19200102030405060708TFT19', carousel: ['tear', 'rod', 'belt', 'vest', 'cloak'],
+        unlocks: [],
+        traits: [{ name: '난동꾼', count: 6, tier: 'gold' }, { name: '신동', count: 2, tier: 'silver' }],
+        augments: [{ name: '난동꾼 문장', tier: 'gold' }, { name: '거대한 힘', tier: 'gold' }, { name: '마나 순환', tier: 'silver' }],
+        guide: {
+          s2: '그라가스·타릭·애니로 초반을 버티며 말자하의 블루·모렐로·대천사 재료를 모읍니다.',
+          s3: '7레벨에서 50골드 슬로우 리롤로 말자하·에코 3성작을 노립니다.',
+          s4: '8레벨에 자크·요릭·브라움을 모두 투입해 6난동꾼의 거대한 체력 벽 뒤에서 말자하가 도트딜로 전멸시킵니다.'
+        },
+        champions: [
+          u('말자하', 3, 3, 'carry', ['신동'], ['blue', 'morello', 'archangel'], 3, 6),
+          u('에코', 3, 3, 'tank', ['신동'], ['warmog', 'crownguard', 'spark'], 0, 3),
+          u('자크', 4, 2, 'tank', ['난동꾼'], ['gargoyle', 'sunfire'], 0, 2),
+          u('브라움', 3, 2, 'front', ['난동꾼'], [], 0, 4),
+          u('요릭', 5, 1, 'front', ['난동꾼'], [], 0, 5),
+          u('그라가스', 2, 2, 'front', ['난동꾼'], [], 0, 1),
+          u('타릭', 2, 2, 'front', ['난동꾼'], [], 1, 3),
+          u('애니', 2, 2, 'sub', ['신동'], [], 3, 0)
+        ]
+      },
+      {
+        id: 'b21-goth-zeri-fast9', name: '고스 제리 패스트 9 밸류', tier: 'B', playstyle: '패스트 9', playstyleTag: '패스트 9',
+        stats: { avgPlace: 4.58, top4Rate: 49.3, winRate: 15.7, pickRate: 4.2 },
+        teamCode: '19210102030405060708TFT19', carousel: ['bow', 'bf', 'belt', 'rod', 'cloak'],
+        unlocks: [],
+        traits: [{ name: '고스', count: 4, tier: 'gold' }, { name: '난동꾼', count: 2, tier: 'silver' }, { name: '명사수', count: 2, tier: 'bronze' }],
+        augments: [{ name: '레벨 업!', tier: 'prismatic' }, { name: '돈 잔치', tier: 'gold' }, { name: '작은 거인', tier: 'silver' }],
+        guide: {
+          s2: '경제 증강체를 먹고 연승 빌드업으로 체력을 80 이상 유지하며 9레벨을 바라봅니다.',
+          s3: '8레벨에서 최소한의 리롤로 버틴 뒤 5-1~5-2에 9레벨을 찍고 제리·트페·리 신 밸류로 전환합니다.',
+          s4: '문도 박사·누누와 윌럼프·렐 3중 앞라인 뒤에서 제리와 미스 포츈이 광역 폭딜을 쏟아붓습니다.'
+        },
+        champions: [
+          u('제리', 5, 2, 'carry', ['고스', '명사수'], ['guinsoo', 'ie', 'runaan'], 3, 6),
+          u('미스 포츈', 4, 2, 'sub', ['고스', '명사수'], ['shojin', 'lw'], 3, 5),
+          u('문도 박사', 4, 2, 'tank', ['난동꾼'], ['warmog', 'dclaw', 'bramble'], 0, 3),
+          u('누누와 윌럼프', 3, 2, 'tank', ['난동꾼'], ['sunfire'], 0, 2),
+          u('리 신', 4, 2, 'front', ['고스'], ['bt'], 0, 4),
+          u('렐', 3, 2, 'front', ['고스'], [], 0, 1),
+          u('니달리', 2, 2, 'front', ['고스'], [], 1, 5),
+          u('트위스티드 페이트', 4, 2, 'sub', ['고스'], ['morello'], 3, 0)
+        ]
+      },
+      {
+        id: 'b22-producer-sona-fast9', name: '프로듀서 소나 패스트 9 밸류', tier: 'B', playstyle: '패스트 9', playstyleTag: '패스트 9',
+        stats: { avgPlace: 4.60, top4Rate: 49.0, winRate: 16.4, pickRate: 3.9 },
+        teamCode: '19220102030405060708TFT19', carousel: ['tear', 'bow', 'rod', 'belt', 'bf'],
+        unlocks: [{ unit: '스미치', condition: '재즈/프로듀서 시너지 활성화 시 스테이지 3-5 이후 등장' }],
+        traits: [{ name: '프로듀서', count: 3, tier: 'gold' }, { name: 'R&B', count: 2, tier: 'silver' }, { name: '재즈', count: 2, tier: 'bronze' }],
+        augments: [{ name: '레벨 업!', tier: 'prismatic' }, { name: '마나 순환', tier: 'gold' }, { name: '돈 잔치', tier: 'gold' }],
+        guide: {
+          s2: '초반 연승과 경제 증강체로 9레벨 자금을 모으는 최상위 고점 덱입니다.',
+          s3: '구인수·쇼진·대천사 등 소나/트페 공용 아이템으로 중반을 넘기고 9레벨을 찍습니다.',
+          s4: '9레벨에 소나·멜·라칸 2성을 완성하면 압도적인 힐·공속·광역 딜로 1등을 확정합니다.'
+        },
+        champions: [
+          u('소나', 5, 2, 'carry', ['프로듀서'], ['guinsoo', 'shojin', 'archangel'], 3, 6),
+          u('멜', 5, 1, 'sub', ['R&B'], ['blue', 'rabadon'], 3, 5),
+          u('라칸', 4, 2, 'tank', ['프로듀서'], ['warmog', 'gargoyle', 'redemption'], 0, 3),
+          u('리 신', 4, 2, 'tank', ['프로듀서'], ['bt', 'titans'], 0, 2),
+          u('렐', 3, 2, 'front', ['R&B'], [], 0, 4),
+          u('스미치', 3, 2, 'front', ['재즈'], [], 0, 5),
+          u('트위스티드 페이트', 4, 2, 'sub', ['재즈'], ['morello'], 3, 0),
+          u('아펠리오스', 4, 2, 'sub', ['명사수'], [], 3, 1)
+        ]
+      },
+
+      // ======================= C TIER (4 COMPS) =======================
+      {
+        id: 'c23-indie-seraphine', name: '인디 세라핀 2코 리롤', tier: 'C', playstyle: '리롤', playstyleTag: '6렙 2코 리롤',
+        stats: { avgPlace: 4.68, top4Rate: 47.9, winRate: 10.4, pickRate: 3.6 },
+        teamCode: '19230102030405060708TFT19', carousel: ['tear', 'rod', 'belt', 'vest', 'cloak'],
+        unlocks: [],
+        traits: [{ name: '인디', count: 4, tier: 'gold' }, { name: '경호대', count: 4, tier: 'silver' }, { name: '주문술사', count: 2, tier: 'bronze' }],
+        augments: [{ name: '별이 빛나는 밤', tier: 'gold' }, { name: '보석 연꽃', tier: 'prismatic' }, { name: '재생의 바람', tier: 'silver' }],
+        guide: {
+          s2: '세라핀·잭스 페어가 초반에 4장 이상 붙었을 때 진입하는 조건부 2코 리롤 덱입니다.',
+          s3: '3-2에 6레벨 50골드 슬로우 리롤로 세라핀·잭스 3성을 동시에 노립니다.',
+          s4: '7~8레벨에 나서스·크산테·럭스를 추가해 4경호대 앞라인과 세라핀 광역 힐/딜을 극대화합니다.'
+        },
+        champions: [
+          u('세라핀', 2, 3, 'carry', ['인디', '주문술사'], ['shojin', 'jg', 'morello'], 3, 6),
+          u('잭스', 2, 3, 'tank', ['인디', '경호대'], ['warmog', 'bt', 'titans'], 0, 3),
+          u('크산테', 3, 2, 'tank', ['경호대'], ['gargoyle'], 0, 2),
+          u('나서스', 3, 2, 'front', ['경호대'], [], 0, 4),
+          u('릴리아', 1, 2, 'front', ['인디', '경호대'], [], 0, 1),
+          u('케넨', 1, 2, 'front', ['경호대'], [], 0, 5),
+          u('럭스', 2, 2, 'sub', ['주문술사'], [], 3, 0),
+          u('애니', 2, 2, 'sub', ['인디', '주문술사'], [], 3, 5)
+        ]
+      },
+      {
+        id: 'c24-truedamage-kennen', name: 'True Damage 케넨 1코 리롤', tier: 'C', playstyle: '리롤', playstyleTag: '5렙 1코 리롤',
+        stats: { avgPlace: 4.74, top4Rate: 46.8, winRate: 9.8, pickRate: 3.1 },
+        teamCode: '19240102030405060708TFT19', carousel: ['rod', 'cloak', 'belt', 'vest', 'tear'],
+        unlocks: [],
+        traits: [{ name: 'True Damage', count: 5, tier: 'gold' }, { name: '경호대', count: 4, tier: 'silver' }],
+        augments: [{ name: '교환의 장', tier: 'gold' }, { name: 'True Damage 문장', tier: 'gold' }, { name: '사이버네틱 덩치', tier: 'silver' }],
+        guide: {
+          s2: '2스테이지에 레벨업을 하지 않고 케넨·릴리아 1코스트 페어를 모으며 50골드 이자를 쌓습니다.',
+          s3: '3-1 돌거북 이후 5레벨에서 케넨·릴리아 3성작을 완성하고 연승으로 전환합니다.',
+          s4: '7~8레벨에 에코·세나·아칼리·레오나를 추가해 5 True Damage + 4경호대를 완성합니다.'
+        },
+        champions: [
+          u('케넨', 1, 3, 'carry', ['True Damage', '경호대'], ['spark', 'crownguard', 'warmog'], 0, 3),
+          u('릴리아', 1, 3, 'tank', ['경호대'], ['gargoyle', 'sunfire'], 0, 2),
+          u('레오나', 4, 2, 'tank', ['경호대'], ['dclaw'], 0, 4),
+          u('에코', 3, 2, 'front', ['True Damage'], [], 0, 1),
+          u('나서스', 3, 2, 'front', ['경호대'], [], 0, 5),
+          u('키아나', 2, 2, 'front', ['True Damage'], [], 1, 2),
+          u('아칼리', 4, 2, 'sub', ['True Damage'], ['bt'], 1, 5),
+          u('세나', 4, 2, 'sub', ['True Damage'], ['shojin'], 3, 6)
+        ]
+      },
+      {
+        id: 'c25-olaf-rock-pentakill', name: '올라프 1코 락·펜타킬 리롤', tier: 'C', playstyle: '리롤', playstyleTag: '5렙 1코 리롤',
+        stats: { avgPlace: 4.79, top4Rate: 46.1, winRate: 9.4, pickRate: 2.9 },
+        teamCode: '19250102030405060708TFT19', carousel: ['bf', 'cloak', 'vest', 'bow', 'belt'],
+        unlocks: [],
+        traits: [{ name: '펜타킬', count: 5, tier: 'gold' }, { name: '락', count: 4, tier: 'silver' }],
+        augments: [{ name: '피의 갈증', tier: 'prismatic' }, { name: '교환의 장', tier: 'gold' }, { name: '단결된 의지', tier: 'silver' }],
+        guide: {
+          s2: '올라프가 초반에 5장 이상 떴을 때만 진입합니다. 피바라기·거결·스테락 3신기가 필수입니다.',
+          s3: '3-1에 5레벨 리롤로 올라프 3성을 완성하고 6레벨에 나르 3성까지 바라봅니다.',
+          s4: '8레벨에 모데카이저·요릭을 추가해 5펜타킬 4락 시너지로 순방을 굳힙니다.'
+        },
+        champions: [
+          u('올라프', 1, 3, 'carry', ['펜타킬', '락'], ['bt', 'titans', 'sterak'], 0, 3),
+          u('나르', 2, 3, 'tank', ['펜타킬'], ['warmog', 'gargoyle'], 0, 2),
+          u('모데카이저', 4, 2, 'tank', ['펜타킬', '락'], ['sunfire'], 0, 4),
+          u('요릭', 5, 1, 'front', ['펜타킬'], [], 0, 1),
+          u('스웨인', 3, 2, 'front', ['락'], [], 0, 5),
+          u('비에고', 3, 2, 'front', ['펜타킬'], [], 1, 3),
+          u('카밀', 2, 2, 'front', ['락'], [], 1, 4),
+          u('바루스', 3, 2, 'sub', ['락'], ['lw'], 3, 6)
+        ]
+      },
+      {
+        id: 'c26-baron-prodigy', name: '내셔 남작 신동 밸류', tier: 'C', playstyle: '패스트 9', playstyleTag: '패스트 9',
+        stats: { avgPlace: 4.82, top4Rate: 45.6, winRate: 14.8, pickRate: 2.4 },
+        teamCode: '19260102030405060708TFT19', carousel: ['rod', 'tear', 'belt', 'bf', 'cloak'],
+        unlocks: [
+          { unit: '내셔 남작', condition: '신동 4시너지 이상 + 9레벨 도달 시 상점 특별 해금 (7코스트 프리즘)' },
+          { unit: '알룬', condition: 'Heartsteel 또는 신동 시너지 조합 시 등장' }
+        ],
+        traits: [{ name: '신동', count: 4, tier: 'gold' }, { name: '경호대', count: 2, tier: 'silver' }, { name: '주문술사', count: 2, tier: 'bronze' }],
+        augments: [{ name: '레벨 업!', tier: 'prismatic' }, { name: '돈 잔치', tier: 'gold' }, { name: '보석 연꽃', tier: 'prismatic' }],
+        guide: {
+          s2: '경제 증강체 기반으로 초반을 넘기며 9레벨 내셔 남작 해금을 목표로 하는 로망 밸류 덱입니다.',
+          s3: '말자하·에코·니코로 중반을 버티며 8레벨을 빠르게 통과해 9레벨을 찍습니다.',
+          s4: '7코스트 프리즘 기물 내셔 남작을 보드에 올리면 압도적인 광역 공허 피해로 전장을 지배합니다.'
+        },
+        champions: [
+          u('내셔 남작', 7, 2, 'carry', ['신동'], ['rabadon', 'jg', 'bt'], 0, 3),
+          u('말자하', 3, 2, 'sub', ['신동'], ['blue', 'morello'], 3, 6),
+          u('에코', 3, 2, 'tank', ['신동'], ['warmog', 'gargoyle', 'spark'], 0, 2),
+          u('레오나', 4, 2, 'tank', ['경호대'], ['sunfire'], 0, 4),
+          u('니코', 3, 2, 'front', ['주문술사'], [], 0, 1),
+          u('렐', 3, 2, 'front', ['경호대'], [], 0, 5),
+          u('알룬', 4, 2, 'sub', ['신동'], ['shojin'], 3, 5),
+          u('럭스', 2, 2, 'sub', ['주문술사'], [], 3, 0)
+        ]
+      }
+    ];
+
+    const DEFAULT_COMPS = RAW_COMPS.map(c => ({
+      ...c,
+      boards: makeBoards(c.champions)
+    }));
+
+    /**
+     * =========================================================================
+     * 4. 상태 관리 & 다중 자동 매핑 + 폴백 에셋 파이프라인
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'tft_set19_meta_comps_v4';
+    const COST_COLORS = { 1: '#808080', 2: '#11b288', 3: '#207ac7', 4: '#c440da', 5: '#ffb93b', 7: '#a78bfa' };
     const TIER_ORDER = { S: 1, A: 2, B: 3, C: 4 };
-    const TFT_EXCLUSIVE_KEYS = new Set();
-// ... existing code ... -->
+
+    function norm(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+    }
+
+    function loadComps() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+      return structuredClone(DEFAULT_COMPS);
+    }
+
+    let compsData = loadComps();
+
+    const assetStore = {
+      ver: '16.23.1',
+      champSqByName: {},   // norm(name) -> champion.json URL
+      champSqByKey: {},    // ddKey -> champion.json URL
+      tftChampByName: {},  // norm(name) -> tft-champion.json URL
+      cdragonChamp: {},    // norm(name) -> CDragon URL
+      itemTftUrl: {},      // localId -> tft-item.json URL
+      itemLolUrl: {},      // localId -> item.json URL
+      itemCdragonUrl: {},  // localId -> CDragon URL
+      cdragonSynced: false
+    };
+
     const state = {
       search: '',
       tier: 'ALL',
       playstyle: 'ALL',
       sort: 'tier',
       selectedComponents: new Set(),
-      expandedIds: new Set(['comp-01-enforcer-caitlyn-vi']),
+      expandedIds: new Set(['s01-sentinel-jax']),
       boardStageByComp: {}
     };
-// ... existing code ... -->
+
+    // 전역 이미지 폴백 핸들러 (data-fallbacks 체인 순회 후 최종 배지 전환)
+    window.handleImgError = function(img) {
+      try {
+        const list = (img.dataset.fallbacks || '').split('|').filter(Boolean);
+        if (list.length > 0) {
+          const next = list.shift();
+          img.dataset.fallbacks = list.join('|');
+          if (next.includes('tft-champion') || next.includes('communitydragon')) {
+            img.classList.add('tft-wide');
+          }
+          img.src = next;
+          return;
+        }
+      } catch (_) {}
+      img.style.display = 'none';
+      const fb = img.nextElementSibling;
+      if (fb) fb.classList.remove('hidden');
+    };
+
+    function getChampImageChain(name) {
+      const n = norm(name);
+      const ddKey = EXPLICIT_DD_KEYS[name];
+      const urls = [];
+
+      const sqUrl = assetStore.champSqByName[n]
+        || (ddKey ? (assetStore.champSqByKey[ddKey] || `https://ddragon.leagueoflegends.com/cdn/${assetStore.ver}/img/champion/${ddKey}.png`) : null);
+      const tftUrl = assetStore.tftChampByName[n] || null;
+      const cdUrl = assetStore.cdragonChamp[n] || null;
+
+      if (TFT_EXCLUSIVE_UNITS.has(name)) {
+        if (tftUrl) urls.push(tftUrl);
+        if (cdUrl) urls.push(cdUrl);
+        if (sqUrl) urls.push(sqUrl);
+      } else {
+        if (sqUrl) urls.push(sqUrl);
+        if (tftUrl) urls.push(tftUrl);
+        if (cdUrl) urls.push(cdUrl);
+      }
+      return [...new Set(urls)];
+    }
+
+    function getItemImageChain(itemId, isBase) {
+      const def = isBase ? BASE_COMPONENTS[itemId] : COMPLETED_ITEMS[itemId];
+      if (!def) return [];
+      const urls = [];
+      if (assetStore.itemTftUrl[itemId]) urls.push(assetStore.itemTftUrl[itemId]);
+      if (assetStore.itemLolUrl[itemId]) urls.push(assetStore.itemLolUrl[itemId]);
+      else if (def.lolId) urls.push(`https://ddragon.leagueoflegends.com/cdn/${assetStore.ver}/img/item/${def.lolId}.png`);
+      if (assetStore.itemCdragonUrl[itemId]) urls.push(assetStore.itemCdragonUrl[itemId]);
+      return [...new Set(urls)];
+    }
+
+    function updateAssetStatusBadge() {
+      const pill = document.getElementById('assetStatusPill');
+      if (!pill) return;
+
+      // 26개 덱에 등장하는 고유 챔피언 수 집계
+      const uniqueChamps = new Set();
+      compsData.forEach(c => c.champions.forEach(u => uniqueChamps.add(u.name)));
+      let champOk = 0;
+      uniqueChamps.forEach(name => {
+        if (getChampImageChain(name).length > 0) champOk++;
+      });
+
+      const allItemIds = [...Object.keys(BASE_COMPONENTS), ...Object.keys(COMPLETED_ITEMS)];
+      let itemOk = 0;
+      allItemIds.forEach(id => {
+        const isBase = !!BASE_COMPONENTS[id];
+        if (getItemImageChain(id, isBase).length > 0) itemOk++;
+      });
+
+      pill.textContent = `DDragon ${assetStore.ver} · 초상화 ${champOk}/${uniqueChamps.size} · 아이템 ${itemOk}/${allItemIds.length} 정상`;
+      pill.className = 'px-2 py-0.5 text-[11px] font-semibold rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+    }
+
+    async function bootstrapAssets() {
+      // 1) 최신 Data Dragon 버전 조회
+      try {
+        const vRes = await fetch('https://ddragon.leagueoflegends.com/api/versions.json');
+        if (vRes.ok) {
+          const versions = await vRes.json();
+          if (Array.isArray(versions) && versions[0]) assetStore.ver = versions[0];
+        }
+      } catch (_) {}
+
+      const ver = assetStore.ver;
+      const base = `https://ddragon.leagueoflegends.com/cdn/${ver}`;
+
+      // 2) 5개 JSON 병렬 로드
+      const [champKoR, tftChampKoR, tftItemKoR, tftItemEnR, lolItemKoR] = await Promise.allSettled([
+        fetch(`${base}/data/ko_KR/champion.json`).then(r => r.ok ? r.json() : null),
+        fetch(`${base}/data/ko_KR/tft-champion.json`).then(r => r.ok ? r.json() : null),
+        fetch(`${base}/data/ko_KR/tft-item.json`).then(r => r.ok ? r.json() : null),
+        fetch(`${base}/data/en_US/tft-item.json`).then(r => r.ok ? r.json() : null),
+        fetch(`${base}/data/ko_KR/item.json`).then(r => r.ok ? r.json() : null)
+      ]);
+
+      // a) LoL champion.json 인덱싱
+      if (champKoR.status === 'fulfilled' && champKoR.value?.data) {
+        Object.values(champKoR.value.data).forEach(c => {
+          if (!c.image?.full) return;
+          const url = `${base}/img/champion/${c.image.full}`;
+          assetStore.champSqByName[norm(c.name)] = url;
+          assetStore.champSqByKey[c.id] = url;
+        });
+      }
+
+      // b) TFT tft-champion.json 인덱싱 (TFT 전용 기물 포함)
+      if (tftChampKoR.status === 'fulfilled' && tftChampKoR.value?.data) {
+        Object.values(tftChampKoR.value.data).forEach(c => {
+          if (!c.image?.full || !c.name) return;
+          const url = `${base}/img/tft-champion/${c.image.full}`;
+          const n = norm(c.name);
+          if (!assetStore.tftChampByName[n]) assetStore.tftChampByName[n] = url;
+        });
+      }
+
+      // c & d) TFT 아이템 인덱싱 (표준 TFT_Item_ 우선, 찬란한 TFT5_Item_ 제외)
+      const tftById = {};
+      const tftByNormName = {};
+      const indexTftItemJson = (jsonObj) => {
+        if (!jsonObj?.data) return;
+        Object.entries(jsonObj.data).forEach(([key, it]) => {
+          if (!it?.image?.full) return;
+          const id = it.id || key;
+          if (/TFT5_Item_|Radiant/i.test(id)) return;
+          const url = `${base}/img/tft-item/${it.image.full}`;
+          const isStd = id.startsWith('TFT_Item_');
+          if (!tftById[id] || isStd) tftById[id] = url;
+          if (it.name) {
+            const nn = norm(it.name);
+            if (!tftByNormName[nn] || isStd) tftByNormName[nn] = url;
+          }
+        });
+      };
+      if (tftItemKoR.status === 'fulfilled') indexTftItemJson(tftItemKoR.value);
+      if (tftItemEnR.status === 'fulfilled') indexTftItemJson(tftItemEnR.value);
+
+      // e) LoL item.json 백업 인덱싱
+      const lolValidIds = new Set();
+      if (lolItemKoR.status === 'fulfilled' && lolItemKoR.value?.data) {
+        Object.keys(lolItemKoR.value.data).forEach(k => lolValidIds.add(k));
+      }
+
+      const mapItemGroup = (group) => {
+        Object.entries(group).forEach(([localId, def]) => {
+          // 1단계: 표준 ID 직접 매칭
+          for (const apiId of (def.apiIds || [])) {
+            if (tftById[apiId]) {
+              assetStore.itemTftUrl[localId] = tftById[apiId];
+              break;
+            }
+          }
+          // 2단계: 한글명 & 별칭 매칭
+          if (!assetStore.itemTftUrl[localId]) {
+            const cands = [def.name, ...(def.aliases || [])];
+            for (const c of cands) {
+              const hit = tftByNormName[norm(c)];
+              if (hit) {
+                assetStore.itemTftUrl[localId] = hit;
+                break;
+              }
+            }
+          }
+          // 3단계: LoL item.json 2차 폴백 URL 항상 등록
+          if (def.lolId && (lolValidIds.size === 0 || lolValidIds.has(def.lolId))) {
+            assetStore.itemLolUrl[localId] = `${base}/img/item/${def.lolId}.png`;
+          }
+        });
+      };
+      mapItemGroup(BASE_COMPONENTS);
+      mapItemGroup(COMPLETED_ITEMS);
+
+      updateAssetStatusBadge();
+      renderAll();
+
+      // 백그라운드에서 CommunityDragon 자동 보강 (TFT 전용 기물 및 누락 아이템)
+      syncCommunityDragon(true);
+    }
+
+    async function syncCommunityDragon(silent = false) {
+      const dot = document.getElementById('cdragonDot');
+      const label = document.getElementById('cdragonLabel');
+      dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      if (!silent) label.textContent = '동기화 중...';
+
+      try {
+        const res = await fetch('https://raw.communitydragon.org/latest/cdragon/tft/ko_kr.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        const toCdUrl = (p) => p ? `https://raw.communitydragon.org/latest/game/${p.toLowerCase().replace(/\.(tex|dds)$/i, '.png')}` : null;
+
+        // 챔피언 보강 (최신 세트 우선)
+        const sets = data.sets ? Object.values(data.sets) : [];
+        sets.reverse().forEach(s => {
+          (s.champions || []).forEach(ch => {
+            if (!ch.name) return;
+            const n = norm(ch.name);
+            const iconPath = ch.squareIcon || ch.tileIcon || ch.icon;
+            if (iconPath && !assetStore.cdragonChamp[n]) {
+              assetStore.cdragonChamp[n] = toCdUrl(iconPath);
+            }
+          });
+        });
+
+        // 아이템 보강
+        const cdItemByApi = {};
+        const cdItemByName = {};
+        (data.items || []).forEach(it => {
+          if (!it.icon) return;
+          const url = toCdUrl(it.icon);
+          if (it.apiName && !cdItemByApi[it.apiName]) cdItemByApi[it.apiName] = url;
+          if (it.name && !cdItemByName[norm(it.name)]) cdItemByName[norm(it.name)] = url;
+        });
+
+        const fillCdItems = (group) => {
+          Object.entries(group).forEach(([localId, def]) => {
+            for (const apiId of (def.apiIds || [])) {
+              if (cdItemByApi[apiId]) { assetStore.itemCdragonUrl[localId] = cdItemByApi[apiId]; return; }
+            }
+            for (const c of [def.name, ...(def.aliases || [])]) {
+              if (cdItemByName[norm(c)]) { assetStore.itemCdragonUrl[localId] = cdItemByName[norm(c)]; return; }
+            }
+          });
+        };
+        fillCdItems(BASE_COMPONENTS);
+        fillCdItems(COMPLETED_ITEMS);
+
+        assetStore.cdragonSynced = true;
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = 'CDragon 완료';
+        updateAssetStatusBadge();
+        renderAll();
+        if (!silent) showToast('CommunityDragon TFT 전용 기물 & 아이템 에셋 보강 완료!');
+      } catch (err) {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        label.textContent = 'CDragon 보강';
+        if (!silent) showToast('CDragon 연결 지연: Data Dragon 에셋으로 정상 표시 중입니다.');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. 공통 UI 렌더링 헬퍼 (초상화, 아이템 이미지, 토스트, 복사)
+     * =========================================================================
+     */
+    function renderBaseComponentIcon(compId, size = 20) {
+      const c = BASE_COMPONENTS[compId];
+      if (!c) return '';
+      const chain = getItemImageChain(compId, true);
+      const primary = chain[0] || '';
+      const rest = chain.slice(1).join('|');
+      const fallbackHtml = `<span class="${primary ? 'hidden' : ''} inline-flex items-center justify-center w-full h-full font-black text-[9px] text-white" style="background:${c.color}">${c.short.slice(0, 2)}</span>`;
+      return `
+        <span class="inline-flex items-center justify-center rounded overflow-hidden border border-white/25 bg-[#0b0e14] shrink-0 shadow-sm"
+              style="width:${size}px;height:${size}px" title="${c.name}">
+          ${primary ? `<img src="${primary}" data-fallbacks="${rest}" alt="${c.name}" class="tft-item-img" loading="lazy" onerror="handleImgError(this)" />` : ''}
+          ${fallbackHtml}
+        </span>
+      `;
+    }
+
+    function renderCompletedItemIcon(itemId, size = 18, withTooltip = true) {
+      const it = COMPLETED_ITEMS[itemId];
+      if (!it) return '';
+      const chain = getItemImageChain(itemId, false);
+      const primary = chain[0] || '';
+      const rest = chain.slice(1).join('|');
+      const tipAttr = withTooltip
+        ? `onmouseenter="showItemTooltip(event, '${itemId}')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()"`
+        : '';
+      const fallbackHtml = `<span class="${primary ? 'hidden' : ''} inline-flex items-center justify-center w-full h-full font-black text-[8px] text-white" style="background:${it.color}">${it.short.slice(0, 2)}</span>`;
+      return `
+        <span ${tipAttr}
+              class="inline-flex items-center justify-center rounded-[4px] overflow-hidden border border-[#0b0e14] bg-[#0b0e14] shrink-0 shadow cursor-pointer"
+              style="width:${size}px;height:${size}px;box-shadow:0 0 0 1px rgba(255,255,255,0.22)">
+          ${primary ? `<img src="${primary}" data-fallbacks="${rest}" alt="${it.name}" class="tft-item-img" loading="lazy" onerror="handleImgError(this)" />` : ''}
+          ${fallbackHtml}
+        </span>
+      `;
+    }
+
+    function renderChampPortraitInner(unit) {
+      const chain = getChampImageChain(unit.name);
+      const primary = chain[0] || '';
+      const rest = chain.slice(1).join('|');
+      const isWide = primary.includes('tft-champion') || primary.includes('communitydragon');
+      const bg = COST_COLORS[unit.cost] || '#64748b';
+      return `
+        ${primary ? `<img src="${primary}" data-fallbacks="${rest}" alt="${unit.name}" class="champ-img ${isWide ? 'tft-wide' : ''}" loading="lazy" onerror="handleImgError(this)" />` : ''}
+        <div class="${primary ? 'hidden' : ''} w-full h-full flex items-center justify-center font-extrabold text-xs text-white"
+             style="background:radial-gradient(circle at 30% 25%, ${bg}cc, #0b0e14 90%)">
+          ${unit.name.slice(0, 2)}
+        </div>
+      `;
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-xl bg-[#141923] border border-lcgold/60 text-white text-xs font-bold shadow-2xl flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0';
+      el.innerHTML = `<span class="text-lcgold">✔</span><span>${msg}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    /**
+     * =========================================================================
+     * 6. 역검색 매칭 & 필터/정렬 로직
+     * =========================================================================
+     */
+    function getCompRequiredComponents(comp) {
+      const set = new Set(comp.carousel || []);
+      comp.champions.forEach(u => {
+        (u.items || []).forEach(itemId => {
+          const it = COMPLETED_ITEMS[itemId];
+          if (it && it.recipe) it.recipe.forEach(r => set.add(r));
+        });
+      });
+      return set;
+    }
+
+    function computeMatchScore(comp) {
+      if (state.selectedComponents.size === 0) return { matched: 0, total: 0 };
+      const req = getCompRequiredComponents(comp);
+      let matched = 0;
+      state.selectedComponents.forEach(cid => { if (req.has(cid)) matched++; });
+      return { matched, total: state.selectedComponents.size };
+    }
+
+    function updateTierCounts() {
+      const counts = { ALL: compsData.length, S: 0, A: 0, B: 0, C: 0 };
+      compsData.forEach(c => { if (counts[c.tier] !== undefined) counts[c.tier]++; });
+      Object.entries(counts).forEach(([k, v]) => {
+        const el = document.querySelector(`[data-count="${k}"]`);
+        if (el) el.textContent = v;
+      });
+    }
+
+    function getFilteredAndSortedComps() {
+      const q = state.search.trim().toLowerCase();
+      return compsData
+        .map(comp => ({ comp, match: computeMatchScore(comp) }))
+        .filter(({ comp }) => {
+          if (state.tier !== 'ALL' && comp.tier !== state.tier) return false;
+          if (state.playstyle !== 'ALL' && comp.playstyle !== state.playstyle) return false;
+          if (q) {
+            const hay = [
+              comp.name, comp.playstyle, comp.playstyleTag,
+              ...comp.traits.map(t => t.name),
+              ...comp.champions.map(u => u.name),
+              ...comp.champions.flatMap(u => (u.items || []).map(id => COMPLETED_ITEMS[id]?.name || ''))
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (state.selectedComponents.size > 0 && b.match.matched !== a.match.matched) {
+            return b.match.matched - a.match.matched;
+          }
+          if (state.sort === 'tier') {
+            const td = (TIER_ORDER[a.comp.tier] || 9) - (TIER_ORDER[b.comp.tier] || 9);
+            return td !== 0 ? td : a.comp.stats.avgPlace - b.comp.stats.avgPlace;
+          }
           if (state.sort === 'avgPlace') return a.comp.stats.avgPlace - b.comp.stats.avgPlace;
           if (state.sort === 'top4Rate') return b.comp.stats.top4Rate - a.comp.stats.top4Rate;
           if (state.sort === 'winRate') return b.comp.stats.winRate - a.comp.stats.winRate;
@@ -1431,34 +1601,201 @@
         });
     }
 
+    /**
+     * =========================================================================
+     * 7. 메인 UI 렌더링 (재료 역검색 바, 7x4 육각 배치도, 26종 메타 카드)
+     * =========================================================================
+     */
+    function renderAll() {
+      updateTierCounts();
+      renderComponentFilterBar();
+      renderCompList();
+    }
+
+    function renderComponentFilterBar() {
+      const wrap = document.getElementById('componentFilterRow');
+      const clearBtn = document.getElementById('clearCompFilterBtn');
+      clearBtn.classList.toggle('hidden', state.selectedComponents.size === 0);
+
+      wrap.innerHTML = Object.values(BASE_COMPONENTS).map(c => {
+        const active = state.selectedComponents.has(c.id);
+        return `
+          <button onclick="toggleComponentFilter('${c.id}')"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition active:scale-95 ${
+              active
+                ? 'bg-lcgold/20 border-lcgold text-lcgold shadow-sm shadow-amber-500/20'
+                : 'bg-[#0b0e14] border-lcborder text-slate-300 hover:border-slate-500 hover:text-white'
+            }">
+            ${renderBaseComponentIcon(c.id, 18)}
+            <span>${c.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHexBoard(comp) {
+      const stage = state.boardStageByComp[comp.id] || 'final';
+      const units = (comp.boards && comp.boards[stage]) ? comp.boards[stage] : [];
+      const grid = Array.from({ length: 4 }, () => Array(7).fill(null));
+      units.forEach(u => {
+        if (u.row >= 0 && u.row < 4 && u.col >= 0 && u.col < 7) grid[u.row][u.col] = u;
+      });
+
+      const stageTabs = [
+        { key: 'early', label: '초반 (4~5렙)' },
+        { key: 'mid',   label: '중반 (6~7렙)' },
+        { key: 'final', label: '최종 (8~9렙)' }
+      ].map(t => `
+        <button onclick="setBoardStage(event, '${comp.id}', '${t.key}')"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+            stage === t.key ? 'bg-lcgold text-[#0b0e14]' : 'bg-[#0b0e14] text-lcmuted hover:text-white border border-lcborder'
+          }">
+          ${t.label}
+        </button>
+      `).join('');
+
+      let rowsHTML = '';
+      for (let r = 0; r < 4; r++) {
+        let cellsHTML = '';
+        for (let c = 0; c < 7; c++) {
+          const u = grid[r][c];
+          if (u) {
+            const stars = u.stars === 3 ? `<span class="text-[#f5b731] text-[9px] leading-none drop-shadow">★★★</span>` : '';
+            const itemsOverlay = (u.items && u.items.length > 0)
+              ? `<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex gap-[2px] z-20">
+                  ${u.items.slice(0, 3).map(id => renderCompletedItemIcon(id, 15, false)).join('')}
+                 </div>`
+              : '';
+            cellsHTML += `
+              <div class="hex-cell occupied"
+                   onmouseenter="showUnitTooltip(event, '${comp.id}', '${stage}', '${u.name}')"
+                   onmousemove="moveTooltip(event)"
+                   onmouseleave="hideTooltip()"
+                   onclick="event.stopPropagation(); showUnitTooltip(event, '${comp.id}', '${stage}', '${u.name}')">
+                ${stars ? `<div class="absolute -top-1.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap">${stars}</div>` : ''}
+                <div class="hex-shape cost-hex-${u.cost}">
+                  <div class="hex-shape-inner">
+                    ${renderChampPortraitInner(u)}
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent pt-2 pb-0.5 text-center">
+                      <span class="text-[8px] sm:text-[9px] font-bold text-white leading-none block truncate px-0.5">${u.name}</span>
+                    </div>
+                  </div>
+                </div>
+                ${itemsOverlay}
+              </div>
+            `;
+          } else {
+            cellsHTML += `
+              <div class="hex-cell">
+                <div class="hex-shape"><div class="hex-shape-inner"></div></div>
+              </div>
+            `;
+          }
+        }
+        rowsHTML += `<div class="hex-row ${r % 2 === 1 ? 'odd' : ''}">${cellsHTML}</div>`;
+      }
+
+      return `
+        <div class="bg-[#0b0e14] border border-lcborder rounded-xl p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-white flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              7×4 육각 배치도
+            </h3>
+            <div class="flex items-center gap-1">${stageTabs}</div>
+          </div>
+          <div class="overflow-x-auto pb-2 flex justify-start sm:justify-center">
+            <div class="hex-board">${rowsHTML}</div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderCompList() {
       const listEl = document.getElementById('compList');
       const emptyEl = document.getElementById('emptyState');
       const countEl = document.getElementById('resultCount');
-      const headerDeckCount = document.getElementById('headerDeckCount');
       const items = getFilteredAndSortedComps();
 
       countEl.textContent = `총 ${items.length}개 추천 메타 덱`;
-      if (headerDeckCount) headerDeckCount.textContent = `총 ${compsData.length}개 덱`;
-// ... existing code ... -->
-                <!-- 우측: 통계 + 팀 코드 복사 + 펼침 버튼 -->
-                <div class="flex items-center justify-between xl:justify-end gap-3 pt-2 xl:pt-0 border-t xl:border-t-0 border-lcborder/70 shrink-0">
-                  <div class="grid grid-cols-4 gap-2.5 text-center">
-                    <div>
-                      <div class="text-[10px] text-lcsub font-medium">평균</div>
-                      <div class="text-xs sm:text-sm font-extrabold ${comp.stats.avgPlace <= 4.25 ? 'text-emerald-400' : 'text-slate-200'}">#${comp.stats.avgPlace.toFixed(2)}</div>
+
+      if (items.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      listEl.innerHTML = items.map(({ comp, match }) => {
+        const isOpen = state.expandedIds.has(comp.id);
+
+        const traitsHTML = comp.traits.map(t => `
+          <span class="inline-flex items-center gap-1 pr-2 py-0.5 rounded-md bg-[#0b0e14] border border-lcborder text-[11px] font-semibold text-slate-200">
+            <span class="hex-badge-icon trait-${t.tier}">${t.count}</span>
+            <span>${t.name}</span>
+          </span>
+        `).join('');
+
+        const rosterHTML = comp.champions.map(u => {
+          const isThree = u.stars === 3;
+          const itemsDock = (u.items && u.items.length > 0)
+            ? `<div class="flex items-center justify-center gap-[2px] -mt-2 z-10 relative">
+                 ${u.items.slice(0, 3).map(id => renderCompletedItemIcon(id, 15, true)).join('')}
+               </div>`
+            : `<div class="h-[11px]"></div>`;
+
+          return `
+            <div class="flex flex-col items-center w-[48px] sm:w-[54px] shrink-0">
+              <div class="h-3 flex items-center justify-center">
+                ${isThree ? '<span class="text-[#f5b731] text-[9px] font-black tracking-tighter">★★★</span>' : ''}
+              </div>
+              <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl border-2 cost-border-${u.cost} overflow-hidden bg-[#0b0e14] shadow-md">
+                ${renderChampPortraitInner(u)}
+                ${u.role === 'carry' ? '<span class="absolute top-0 right-0 px-1 text-[8px] font-black bg-lcgold text-[#0b0e14] rounded-bl">C</span>' : ''}
+              </div>
+              ${itemsDock}
+              <span class="text-[10px] text-slate-300 font-medium truncate w-full text-center mt-0.5">${u.name}</span>
+            </div>
+          `;
+        }).join('');
+
+        const carouselHTML = (comp.carousel || []).map((cid, idx) => `
+          <div class="inline-flex items-center gap-1.5">
+            <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0b0e14] border border-lcborder text-[11px] font-bold text-slate-200">
+              ${renderBaseComponentIcon(cid, 16)}
+              <span>${BASE_COMPONENTS[cid]?.short || cid}</span>
+            </div>
+            ${idx < comp.carousel.length - 1 ? '<span class="text-lcsub text-xs font-bold">›</span>' : ''}
+          </div>
+        `).join('');
+
+        const coreUnits = comp.champions.filter(u => u.items && u.items.length > 0).slice(0, 3);
+        const coreItemsHTML = coreUnits.map(u => `
+          <div class="bg-[#0b0e14] border border-lcborder rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg border-2 cost-border-${u.cost} overflow-hidden shrink-0">
+                  ${renderChampPortraitInner(u)}
+                </div>
+                <span class="text-xs font-extrabold text-white">${u.name}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-lcpanel text-lcmuted">${u.role === 'carry' ? '핵심 캐리' : u.role === 'tank' ? '메인 탱커' : '서브'}</span>
+              </div>
+              ${u.stars === 3 ? '<span class="text-[10px] font-bold text-lcgold">3성작</span>' : ''}
+            </div>
+            <div class="space-y-1.5">
+              ${u.items.map(itemId => {
+                const it = COMPLETED_ITEMS[itemId];
+                if (!it) return '';
+                return `
+                  <div class="flex items-center justify-between gap-2 bg-lccard rounded-lg px-2.5 py-1.5 border border-lcborder/70">
+                    <div class="flex items-center gap-2 min-w-0">
+                      ${renderCompletedItemIcon(itemId, 20, true)}
+                      <span class="text-[11px] font-bold text-slate-200 truncate">${it.name}</span>
                     </div>
-                    <div>
-                      <div class="text-[10px] text-lcsub font-medium">TOP4</div>
-                      <div class="text-xs sm:text-sm font-bold text-slate-200">${comp.stats.top4Rate.toFixed(1)}%</div>
-                    </div>
-                    <div>
-                      <div class="text-[10px] text-lcsub font-medium">승률</div>
-                      <div class="text-xs sm:text-sm font-bold text-lcgold">${comp.stats.winRate.toFixed(1)}%</div>
-                    </div>
-                    <div>
-                      <div class="text-[10px] text-lcsub font-medium">픽률</div>
-                      <div class="text-xs sm:text-sm font-bold text-sky-300">${(comp.stats.pickRate || 0).toFixed(1)}%</div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      ${renderBaseComponentIcon(it.recipe[0], 16)}
+                      <span class="text-[10px] text-lcsub">+</span>
+                      ${renderBaseComponentIcon(it.recipe[1], 16)}
                     </div>
                   </div>
                 `;
@@ -1468,7 +1805,7 @@
         `).join('');
 
         const unlocksHTML = (comp.unlocks && comp.unlocks.length > 0) ? `
-          <div class="bg-amber-500/10 border border-lcgold/35 rounded-xl p-3 space-y-1.5">
+          <div class="bg-amber-500/10 border border-lcgold/40 rounded-xl p-3 space-y-1.5">
             <div class="text-xs font-extrabold text-lcgold flex items-center gap-1.5">
               <span>🔓</span> 시즌 19 해금 기물 조건
             </div>
@@ -1490,13 +1827,13 @@
         }).join('');
 
         return `
-          <article class="bg-lccard border border-lcborder rounded-2xl overflow-hidden hover:border-slate-500/80 transition shadow-lg shadow-black/25">
+          <article class="bg-lccard border border-lcborder rounded-2xl overflow-hidden hover:border-slate-500/80 transition shadow-lg shadow-black/30">
             <!-- 접힌 상태 고밀도 카드 헤더 -->
             <div class="p-3.5 sm:p-4 cursor-pointer select-none" onclick="toggleComp('${comp.id}')">
               <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
 
                 <!-- 좌측: 티어 + 덱명 + 시너지 -->
-                <div class="flex items-start gap-3 min-w-[230px]">
+                <div class="flex items-start gap-3 min-w-[235px]">
                   <div class="w-9 h-9 rounded-xl flex items-center justify-center font-black text-base shrink-0 tier-${comp.tier}">
                     ${comp.tier}
                   </div>
@@ -1521,12 +1858,12 @@
                   ${rosterHTML}
                 </div>
 
-                <!-- 우측: 통계 + 팀 코드 복사 + 펼침 버튼 -->
+                <!-- 우측: 통계(평균/TOP4/승률/픽률) + 팀 코드 복사 + 펼침 버튼 -->
                 <div class="flex items-center justify-between xl:justify-end gap-3 pt-2 xl:pt-0 border-t xl:border-t-0 border-lcborder/70 shrink-0">
-                  <div class="grid grid-cols-3 gap-3 text-center">
+                  <div class="grid grid-cols-4 gap-2.5 text-center">
                     <div>
                       <div class="text-[10px] text-lcsub font-medium">평균</div>
-                      <div class="text-xs sm:text-sm font-extrabold ${comp.stats.avgPlace <= 4.28 ? 'text-emerald-400' : 'text-slate-200'}">#${comp.stats.avgPlace.toFixed(2)}</div>
+                      <div class="text-xs sm:text-sm font-extrabold ${comp.stats.avgPlace <= 4.25 ? 'text-emerald-400' : 'text-slate-200'}">#${comp.stats.avgPlace.toFixed(2)}</div>
                     </div>
                     <div>
                       <div class="text-[10px] text-lcsub font-medium">TOP4</div>
@@ -1536,14 +1873,18 @@
                       <div class="text-[10px] text-lcsub font-medium">승률</div>
                       <div class="text-xs sm:text-sm font-bold text-lcgold">${comp.stats.winRate.toFixed(1)}%</div>
                     </div>
+                    <div>
+                      <div class="text-[10px] text-lcsub font-medium">픽률</div>
+                      <div class="text-xs sm:text-sm font-bold text-sky-300">${(comp.stats.pickRate || 0).toFixed(1)}%</div>
+                    </div>
                   </div>
 
                   <div class="flex items-center gap-1.5">
                     <button onclick="copyTeamCode(event, '${comp.id}')"
-                      class="px-2.5 py-1.5 rounded-lg bg-lcpanel hover:bg-lcgold hover:text-[#11151e] border border-lcborder text-[11px] font-bold text-slate-200 transition active:scale-95 whitespace-nowrap">
+                      class="px-2.5 py-1.5 rounded-lg bg-lcpanel hover:bg-lcgold hover:text-[#0b0e14] border border-lcborder text-[11px] font-bold text-slate-200 transition active:scale-95 whitespace-nowrap">
                       팀 코드 복사
                     </button>
-                    <div class="w-7 h-7 rounded-lg bg-[#11151e] border border-lcborder flex items-center justify-center text-lcmuted transition-transform duration-200 ${isOpen ? 'rotate-180 text-lcgold border-lcgold/50' : ''}">
+                    <div class="w-7 h-7 rounded-lg bg-[#0b0e14] border border-lcborder flex items-center justify-center text-lcmuted transition-transform duration-200 ${isOpen ? 'rotate-180 text-lcgold border-lcgold/50' : ''}">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                       </svg>
@@ -1557,7 +1898,7 @@
             <!-- 아코디언 상세 패널 -->
             <div class="accordion-content ${isOpen ? 'open' : ''}">
               <div class="accordion-inner">
-                <div class="px-4 pb-5 pt-3 border-t border-lcborder bg-[#151a26] space-y-4">
+                <div class="px-4 pb-5 pt-3 border-t border-lcborder bg-[#10141d] space-y-4">
 
                   <!-- 초밥집 아이템 우선순위 바 -->
                   <div class="flex flex-wrap items-center gap-2 bg-lccard border border-lcborder rounded-xl px-3.5 py-2.5">
@@ -1570,7 +1911,7 @@
                     <div class="lg:col-span-7 space-y-3.5">
                       ${renderHexBoard(comp)}
 
-                      <div class="bg-[#11151e] border border-lcborder rounded-xl p-3.5 space-y-2.5">
+                      <div class="bg-[#0b0e14] border border-lcborder rounded-xl p-3.5 space-y-2.5">
                         <h3 class="text-xs font-extrabold text-white flex items-center gap-1.5">
                           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                           스테이지별 운영 가이드
@@ -1604,7 +1945,7 @@
                         ${coreItemsHTML}
                       </div>
 
-                      <div class="bg-[#11151e] border border-lcborder rounded-xl p-3.5 space-y-2">
+                      <div class="bg-[#0b0e14] border border-lcborder rounded-xl p-3.5 space-y-2">
                         <h3 class="text-xs font-extrabold text-white flex items-center gap-1.5">
                           <span class="w-2 h-2 rounded-full bg-purple-400"></span>
                           추천 증강체
@@ -1666,7 +2007,7 @@
       const tip = document.getElementById('floatingTooltip');
       tip.innerHTML = `
         <div class="flex items-center gap-2 mb-1.5">
-          ${renderCompletedItemIcon(itemId, 26)}
+          ${renderCompletedItemIcon(itemId, 26, false)}
           <div class="font-extrabold text-lcgold text-xs">${it.name}</div>
         </div>
         <div class="text-[11px] text-slate-300 mb-2">${it.desc}</div>
@@ -1694,7 +2035,7 @@
              <div class="text-[10px] text-lcmuted font-bold">추천 아이템</div>
              ${boardUnit.items.map(id => {
                const it = COMPLETED_ITEMS[id];
-               return it ? `<div class="flex items-center gap-1.5 text-[11px] text-slate-200">${renderCompletedItemIcon(id, 16)}<span>${it.name}</span></div>` : '';
+               return it ? `<div class="flex items-center gap-1.5 text-[11px] text-slate-200">${renderCompletedItemIcon(id, 16, false)}<span>${it.name}</span></div>` : '';
              }).join('')}
            </div>`
         : '';
@@ -1703,7 +2044,7 @@
       tip.innerHTML = `
         <div class="flex items-center justify-between gap-2 mb-1">
           <span class="font-extrabold text-white text-sm">${boardUnit.name}</span>
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold text-white" style="background:${COST_COLORS[boardUnit.cost]}">${boardUnit.cost}코</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold text-white" style="background:${COST_COLORS[boardUnit.cost] || '#64748b'}">${boardUnit.cost}코</span>
         </div>
         <div class="text-[11px] text-lcmuted">시너지: <span class="text-slate-200">${traits}</span></div>
         <div class="text-[11px] text-lcmuted">위치: <span class="text-slate-200">${boardUnit.row + 1}열 ${boardUnit.col + 1}칸</span></div>
@@ -1732,7 +2073,7 @@
 
     /**
      * =========================================================================
-     * 9. 아이템 조합표 모달 로직
+     * 9. 아이템 조합표 모달 (36종)
      * =========================================================================
      */
     let cheatSelectedComp = 'ALL';
@@ -1743,10 +2084,10 @@
 
       filterWrap.innerHTML = `
         <button onclick="cheatSelectedComp='ALL'; renderItemCheatSheet();"
-          class="px-2 py-1 rounded-lg text-[11px] font-bold ${cheatSelectedComp === 'ALL' ? 'bg-lcgold text-[#11151e]' : 'bg-[#11151e] text-lcmuted border border-lcborder'}">전체</button>
+          class="px-2 py-1 rounded-lg text-[11px] font-bold ${cheatSelectedComp === 'ALL' ? 'bg-lcgold text-[#0b0e14]' : 'bg-[#0b0e14] text-lcmuted border border-lcborder'}">전체</button>
         ${Object.values(BASE_COMPONENTS).filter(c => c.id !== 'spatula').map(c => `
           <button onclick="cheatSelectedComp='${c.id}'; renderItemCheatSheet();"
-            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold ${cheatSelectedComp === c.id ? 'bg-lcgold text-[#11151e]' : 'bg-[#11151e] text-lcmuted border border-lcborder'}">
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold ${cheatSelectedComp === c.id ? 'bg-lcgold text-[#0b0e14]' : 'bg-[#0b0e14] text-lcmuted border border-lcborder'}">
             ${renderBaseComponentIcon(c.id, 14)}
             <span>${c.short}</span>
           </button>
@@ -1764,10 +2105,10 @@
       });
 
       grid.innerHTML = filtered.map(it => `
-        <div class="bg-[#11151e] border border-lcborder rounded-xl p-3 space-y-2">
+        <div class="bg-[#0b0e14] border border-lcborder rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              ${renderCompletedItemIcon(it.id, 24)}
+              ${renderCompletedItemIcon(it.id, 24, false)}
               <span class="text-xs font-extrabold text-white">${it.name}</span>
             </div>
             <div class="flex items-center gap-1">
@@ -1815,7 +2156,7 @@
           document.querySelectorAll('.filter-tier-btn').forEach(b => {
             const active = b.dataset.tier === state.tier;
             b.className = `filter-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold ${
-              active ? 'bg-lcgold text-[#11151e]' : 'text-lcmuted hover:text-white'
+              active ? 'bg-lcgold text-[#0b0e14]' : 'text-lcmuted hover:text-white'
             }`;
           });
           renderCompList();
@@ -1910,8 +2251,9 @@
         localStorage.removeItem(STORAGE_KEY);
         jsonEditor.value = JSON.stringify(compsData, null, 2);
         jsonErrorBox.classList.add('hidden');
+        updateAssetStatusBadge();
         renderAll();
-        showToast('시즌 19 기본 메타 데이터로 복원되었습니다.');
+        showToast('시즌 19 프리즘 투어 26종 기본 데이터로 복원되었습니다.');
       });
 
       document.getElementById('applyJsonBtn').addEventListener('click', () => {
@@ -1921,6 +2263,7 @@
           compsData = parsed;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(compsData));
           jsonErrorBox.classList.add('hidden');
+          updateAssetStatusBadge();
           renderAll();
           closeJsonModal();
           showToast('JSON 변경사항이 적용 및 저장되었습니다.');
@@ -1936,7 +2279,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initEvents();
       renderAll();
-      fetchDataDragonAssets();
+      bootstrapAssets();
     });
   </script>
 </body>
